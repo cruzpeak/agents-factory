@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./**/.env*)",
+      "Read(!.env.example)",
+      "Edit(./**/.env*)",
+      "Edit(!.env.example)",
+      "Read(./**/.vercel/**)",
+      "Edit(./**/.vercel/**)",
+      "Read(./**/*.pem)",
+      "Edit(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Edit(./**/*.key)",
+      "Bash(gh pr merge*)",
+      "Bash(gh -R * pr merge*)",
+      "Bash(gh --repo* pr merge*)",
+      "Bash(gh pr -R * merge*)",
+      "Bash(gh pr --repo* merge*)",
+      "Bash(gh api*pulls/*/merge*)",
+      "Bash(gh api graphql*mergePullRequest*)",
+      "Bash(gh api graphql*enablePullRequestAutoMerge*)",
+      "mcp__*github*__merge_pull_request",
+      "mcp__*GitHub*__merge_pull_request",
+      "Bash(git push * main)",
+      "Bash(git push *:main*)",
+      "Bash(git push --force)",
+      "Bash(git push --force *)",
+      "Bash(git push * --force)",
+      "Bash(git push * --force *)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git reset *--hard*)",
+      "Bash(git -C * reset *--hard*)",
+      "Bash(git clean)",
+      "Bash(git clean *)",
+      "Bash(git -C * clean *)",
+      "Bash(pkill*)",
+      "Bash(killall*)"
+    ]
+  }
+}

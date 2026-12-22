@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-22 Safeguards for work and secrets
+
+- **What changes:** two shared rules are added: agents do not discard work (`git reset --hard`, `git clean`, plain `--force` push), and they do not print or commit secrets. This repository also gets a `.claude/settings.json` that blocks those commands, reading `.env` files, merging and pushing to `main` in Claude Code.
+- **Why:** several agents share one machine and its clones, so discarded work may be someone else's. A setting backs up the sentence, but not every session loads settings, so both exist.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`. Copy `.claude/settings.json` too, adjusted to the product's branches and tools; try one blocked command afterwards.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Lean agent rules
 
 - **What changes:** the shared rules every session loads are one short list, and the table of where knowledge goes moved into the `wrap-up` playbook. `wrap-up` runs when a session changed or learned something, not after every question. The branch rule covers product repositories only. An agent is done when its pull request is ready for review; the owner merges. The eight process skills state goals, gates and output forms instead of steps, and `ui-review` and `prototype` check each theme `DESIGN.md` defines. The review checklist lives in `REVIEW.md`, and `AGENTS.md` points every reviewer to it.
