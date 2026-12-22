@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-22 Drafts and titles follow the product
+
+- **What changes:** the shared rules no longer force draft pull requests or Conventional Commits titles. A pull request is a draft when the product says so, and its title follows the product's convention, Conventional Commits when it names none.
+- **Why:** Monreal opens normal pull requests and names milestone ones by task (`T40: …`); the owner chose to leave both to each product.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Safeguards for work and secrets
 
 - **What changes:** two shared rules are added: agents do not discard work (`git reset --hard`, `git clean`, plain `--force` push), and they do not print or commit secrets. This repository also gets a `.claude/settings.json` that blocks those commands, reading `.env` files, merging and pushing to `main` in Claude Code.

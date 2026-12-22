@@ -3,7 +3,7 @@
 Edit these in [agents-factory](https://github.com/cruzpeak/agents-factory/blob/main/plugin/AGENTS.md), never in a copy. The product's own `AGENTS.md` wins where they differ.
 
 - Read `docs/INDEX.md`, and your charter in `docs/roles/` and the card's links if they exist.
-- In product repositories: branch before the first edit, one change per branch, draft pull request with a Conventional Commits title, touched documents updated in it. Agents never merge; the owner approves by merging.
+- In product repositories: branch before the first edit, one change per branch, pull request (a draft when the product says so), titled by the product's convention or Conventional Commits when it names none, touched documents updated in it. Agents never merge; the owner approves by merging.
 - Ask when two readings lead to different work. Otherwise take the likely one, state it in one line and carry on.
 - Stop only processes you started, by port or saved process id, never `pkill -f` or `killall`: other agents share the machine.
 - Do not discard work: no `git reset --hard`, `git clean` or plain `--force` push. After a rebase, use `--force-with-lease` on your own branch.
