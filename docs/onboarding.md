@@ -63,14 +63,15 @@ Answers and notes stay outside git. The Product agent writes a summary without p
    - Add the repository to the claude.ai project that works on the product: Project settings, Resources.
 3. **GitHub Actions** must be allowed to run on the owning account (Settings, Actions, and a working payment method or spending limit for private repositories). The workflows in `.github/workflows/` run the checks and the pull request title check on every pull request.
 4. **The Product agent prepares the repository,** in one pull request:
-   - removes the files that belong to the framework only (the "Copied into a new product?" column of agents-factory's `README.md`): `docs/blueprint/questionnaire-past-clients.md`, `plugin/` and `.claude-plugin/`;
+   - removes the files that belong to the framework only (the "Copied into a new product?" column of agents-factory's `README.md`): `docs/blueprint/questionnaire-past-clients.md`, `docs/governance-plan.md`, `plugin/`, `governance/` and `.claude-plugin/`;
    - rewrites `README.md`, writes `AGENTS.md` from [`agents-template.md`](blueprint/agents-template.md) and `REVIEW.md` from [`review-template.md`](blueprint/review-template.md);
-   - adds the shared agent rules with `node scripts/sync-agents.mjs <product-dir>`, run from agents-factory ([`plugin/README.md`](../plugin/README.md));
+   - adds the shared agent rules and the governance kit with `node scripts/sync-agents.mjs <product-dir>`, run from agents-factory ([`plugin/README.md`](../plugin/README.md)), then lists the product's own risky paths in `.github/governance.json` ([`governance/README.md`](../governance/README.md));
    - creates `docs/INDEX.md` from [`index-template.md`](blueprint/index-template.md) and the folders of the [documentation map](blueprint/documentation.md) that the product needs now;
    - moves the brief from step 1 into the repository.
 5. **Checks run.** `pnpm install`, then `pnpm checks`: every check passes or says "skipped". When the product gets its app, merge the app's scripts and dependencies into the existing `package.json` rather than replacing it, so `pnpm checks` keeps working.
-6. **The owner creates the product's project** on the agents-board board. Each product is its own project, so work stays separate; members are added in step 3 below, once the team is known. Only the owner gives a bot access to a project, and clients never see the board.
-7. The Product agent confirms it can clone, push a branch and open a pull request, and says so in the handoff.
+6. **The owner protects `main`**, once agents open pull requests as the bot account: require a pull request, the owner's review, and the `Checks`, `Conventional Commits` and `Governance gate` checks, with no bypass. A private repository needs a paid GitHub plan for this. Without it the checks only warn.
+7. **The owner creates the product's project** on the agents-board board. Each product is its own project, so work stays separate; members are added in step 3 below, once the team is known. Only the owner gives a bot access to a project, and clients never see the board.
+8. The Product agent confirms it can clone, push a branch and open a pull request, and says so in the handoff.
 
 **Done when:** the brief and `docs/INDEX.md` are merged in the product's repository, and an agent has opened a pull request there.
 

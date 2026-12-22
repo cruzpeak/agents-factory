@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-22 Governance kit: risk gate
+
+- **What changes:** every pull request in a product shows a risk tier (Low, Medium, High) decided by the files it touches, not by an agent. High covers CI, hooks, skills, agent rules, charters, scripts, configuration, dependencies and migrations, plus the paths the product adds. A High pull request says in its description what it loosens (`Loosens: ...`). The gate runs from the default branch, so a pull request cannot change its own judge. The owner still merges everything.
+- **Why:** nothing marked a change to the checks or the agents' own rules as riskier than a change to a page.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir> --only governance` from agents-factory, then add the product's risky paths to `.github/governance.json`. It starts in warning mode.
+- **Pick up:** Recommended.
+- **Pull request:** see this repository's pull request "feat: add the governance kit with a risk gate".
+
 ## 2026-12-20 Owner role instead of a name, generic notes repository
 
 - **What changes:** the process says "the owner" (the person who decides and merges) instead of naming one person. The capture-note playbook writes to the owner's private notes repository, whose address lives in the owner's own agent setup, not in the rules. How the plugin and sync script work is now in `plugin/README.md`.
