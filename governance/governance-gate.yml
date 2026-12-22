@@ -1,0 +1,36 @@
+# Copied from agents-factory (governance/governance-gate.yml) by scripts/sync-agents.mjs. Do not edit here.
+name: Governance gate
+
+# Shows a pull request's risk tier and checks what that tier needs (.agents/factory/governance/README.md).
+#
+# pull_request_target runs this file from the default branch, never from the pull request, so a pull
+# request cannot change the gate that judges it. That is only safe while nothing from the pull request
+# runs here: do not check out its head, install its packages or put its text in a `run:` line. The gate
+# script and its settings are downloaded at github.sha, which for this event is the default branch.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: governance-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Governance gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Get the gate from the default branch
+        run: |
+          gh api -H "Accept: application/vnd.github.raw+json" \
+            "repos/$GITHUB_REPOSITORY/contents/.agents/factory/governance/gate.mjs?ref=$GITHUB_SHA" > "$RUNNER_TEMP/gate.mjs"
+      - name: Run the gate
+        run: node "$RUNNER_TEMP/gate.mjs"

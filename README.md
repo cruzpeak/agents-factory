@@ -61,7 +61,9 @@ Some knowledge belongs to no single product: the owner's preferences, or a lesso
 | [`scripts/checks/`](scripts/checks/), [`package.json`](package.json), `pnpm-lock.yaml` | The process checks and their tests (`pnpm checks`, `pnpm test:checks`), including `factory-rules`, which fails when a product's copy of the shared rules was edited by hand | Yes; the product merges its app's scripts and dependencies into `package.json` |
 | [`.github/workflows/`](.github/workflows/) | CI: the checks, and the pull request title in Conventional Commits | Yes |
 | [`plugin/`](plugin/), [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | The Claude Code plugin "factory": the shared rules ([`plugin/AGENTS.md`](plugin/AGENTS.md)), four playbooks, their templates and one thin skill per playbook | No; products get the rules and playbooks through `scripts/sync-agents.mjs`, and the skills through the plugin ([`plugin/README.md`](plugin/README.md)) |
-| [`scripts/sync-agents.mjs`](scripts/sync-agents.mjs) | Copies the shared rules into a product's `AGENTS.md` and its playbooks into `.agents/factory/`, or checks the copy is current | Kept with the checks; run from agents-factory |
+| [`scripts/sync-agents.mjs`](scripts/sync-agents.mjs) | Copies the shared rules into a product's `AGENTS.md`, and its playbooks and the governance kit into `.agents/factory/`, or checks the copy is current | Kept with the checks; run from agents-factory |
+| [`governance/`](governance/README.md) | The governance kit: a risk tier for every pull request, from the files it touches, and what that tier needs. Its workflow, script and path list, with their tests | No; products get it through `scripts/sync-agents.mjs` |
+| [`docs/governance-plan.md`](docs/governance-plan.md) | What the governance kit will hold, in which order, and what was decided | No |
 | [`AGENTS.md`](AGENTS.md) | Rules for anyone, person or agent, changing this repository | Rewritten per product |
 | [`LICENSE`](LICENSE) | The MIT license | A product picks its own |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to suggest a change to the method | No |

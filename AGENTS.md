@@ -5,10 +5,10 @@ The framework a new product starts from: process documents, templates, agent ski
 ## Commands
 
 - `pnpm checks`: all process checks. Single ones: `pnpm check:design`, `check:raw-colours`, `check:personal-data`, `check:opportunities`, `check:factory-rules`.
-- `pnpm test:checks`: tests of the checks.
-- `pnpm sync-agents <product-dir> [--check]`: copy the shared rules into a product, or check its copy.
+- `pnpm test:checks`: tests of the checks and of the governance gate.
+- `pnpm sync-agents <product-dir> [--check]`: copy the shared rules and the governance kit into a product, or check its copy. `--only rules` or `--only governance` does one part ([`plugin/README.md`](plugin/README.md), [`governance/README.md`](governance/README.md)).
 
-Run the first two before a pull request that touches `scripts/checks/`, `scripts/sync-agents.mjs`, a template the checks read, a skill or `plugin/`.
+Run the first two before a pull request that touches `scripts/checks/`, `scripts/sync-agents.mjs`, a template the checks read, a skill, `plugin/` or `governance/`.
 
 ## Rules
 
@@ -19,3 +19,4 @@ Run the first two before a pull request that touches `scripts/checks/`, `scripts
 - Procedures change in `plugin/playbooks/`, never in `plugin/skills/`, which only point there.
 - agents-board (`cruzpeak/agents-board`) is a separate tool: link to its files, do not copy them, and keep no process documents there.
 - No personal data. Interview and questionnaire answers stay outside git; summaries use labels such as "Past client A".
+- The governance kit in `governance/` runs in the products, not here. The gate judges untrusted pull requests with the product's token: it only reads, runs nothing from the pull request, and uses no packages. Keep it that way, and add a test for every way around it that you find.

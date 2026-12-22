@@ -17,7 +17,7 @@
     "check:opportunities": "node scripts/checks/run-all.mjs opportunities",
     "check:factory-rules": "node scripts/checks/run-all.mjs factory-rules",
     "sync-agents": "node scripts/sync-agents.mjs",
-    "test:checks": "node --test \"scripts/checks/*.test.mjs\""
+    "test:checks": "node --test \"scripts/checks/*.test.mjs\" \"governance/*.test.mjs\""
   },
   "devDependencies": {
     "yaml": "2.9.1"

@@ -2,12 +2,16 @@
 //
 //   node scripts/sync-agents.mjs <product-dir>            write the copy
 //   node scripts/sync-agents.mjs <product-dir> --check    exit 1 if the product's copy is behind
+//   ... --only rules | --only governance                  one part instead of both
 //
-// What it writes (plugin/README.md, "The sync script"):
+// What it writes for the shared rules (plugin/README.md, "The sync script"):
 // 1. plugin/AGENTS.md into the product's AGENTS.md, between the factory markers;
 // 2. plugin/playbooks/ and plugin/templates/ into .agents/factory/;
 // 3. the `Factory: up to <date> <title>` line, when AGENTS.md has one;
 // 4. .agents/factory/manifest.json, the hashes the factory-rules check verifies.
+// For the governance kit (governance/README.md): the kit into .agents/factory/governance/ with its own
+// manifest, its workflow into .github/workflows/, and .github/governance.json only when the product has
+// none, because those settings belong to the product.
 // Claude Code, Grok Build (CLI, desktop app and cloud agents) and the Grok bots all read AGENTS.md,
 // so no tool needs a file of its own.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -81,6 +85,33 @@ export function plan(factoryRoot, productRoot) {
   return out
 }
 
+const GOVERNANCE_DIR = `${COPY_DIR}/governance`
+
+/** Kit file -> where it goes in the product. Copied as they are, and never edited there. */
+export const GOVERNANCE_FILES = {
+  'README.md': `${GOVERNANCE_DIR}/README.md`,
+  'gate.mjs': `${GOVERNANCE_DIR}/gate.mjs`,
+  'risk-tiers.json': `${GOVERNANCE_DIR}/risk-tiers.json`,
+  'governance-gate.yml': '.github/workflows/governance-gate.yml',
+}
+export const GOVERNANCE_SETTINGS = '.github/governance.json'
+
+/** The governance kit in the product, path -> content. The product's settings appear only when missing. */
+export function planGovernance(factoryRoot, productRoot) {
+  const kit = path.join(factoryRoot, 'governance')
+  const out = {}
+  const files = {}
+  for (const [source, target] of Object.entries(GOVERNANCE_FILES)) {
+    out[target] = readText(path.join(kit, source))
+    files[target] = sha256(out[target])
+  }
+  out[`${GOVERNANCE_DIR}/manifest.json`] = `${JSON.stringify({ source: SOURCE, files }, null, 2)}\n`
+  if (!existsSync(path.join(productRoot, GOVERNANCE_SETTINGS))) {
+    out[GOVERNANCE_SETTINGS] = readText(path.join(kit, 'settings.example.json'))
+  }
+  return out
+}
+
 /** The planned files that differ from what the product has. */
 export function differences(productRoot, planned) {
   return Object.entries(planned)
@@ -94,10 +125,12 @@ export function differences(productRoot, planned) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   const args = process.argv.slice(2)
+  const onlyAt = args.indexOf('--only')
+  const only = onlyAt === -1 ? null : args.splice(onlyAt, 2)[1]
   const product = args.find((a) => !a.startsWith('--'))
   const checkOnly = args.includes('--check')
-  if (!product) {
-    console.error('usage: node scripts/sync-agents.mjs <product-dir> [--check]')
+  if (!product || (onlyAt !== -1 && only !== 'rules' && only !== 'governance')) {
+    console.error('usage: node scripts/sync-agents.mjs <product-dir> [--check] [--only rules|governance]')
     process.exit(2)
   }
   const root = path.resolve(product)
@@ -105,10 +138,13 @@ if (isMain) {
     console.error(`${root} has no AGENTS.md. Write the product's own AGENTS.md first (docs/blueprint/agents-template.md).`)
     process.exit(2)
   }
-  const planned = plan(FACTORY, root)
+  const planned = {
+    ...(only === 'governance' ? {} : plan(FACTORY, root)),
+    ...(only === 'rules' ? {} : planGovernance(FACTORY, root)),
+  }
   const changed = differences(root, planned)
   if (checkOnly) {
-    if (changed.length === 0) console.log('✓ The shared rules in this product match agents-factory.')
+    if (changed.length === 0) console.log('✓ The copy in this product matches agents-factory.')
     else console.log(`✗ Behind agents-factory, or edited by hand: ${changed.join(', ')}. Run the sync without --check.`)
     process.exit(changed.length ? 1 : 0)
   }
@@ -117,5 +153,5 @@ if (isMain) {
     writeFileSync(path.join(root, file), planned[file])
   }
   console.log(changed.length ? `Updated: ${changed.join(', ')}` : 'Already up to date.')
-  if (!/Factory: up to /.test(planned['AGENTS.md'])) console.log('Note: AGENTS.md has no "Factory: up to" line; add one (docs/blueprint/agents-template.md).')
+  if (planned['AGENTS.md'] && !/Factory: up to /.test(planned['AGENTS.md'])) console.log('Note: AGENTS.md has no "Factory: up to" line; add one (docs/blueprint/agents-template.md).')
 }
