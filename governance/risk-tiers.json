@@ -1,0 +1,37 @@
+{
+  "high": [
+    {
+      "reason": "the gate and its settings",
+      "paths": [".agents/factory/governance/**", ".github/governance.json"]
+    },
+    {
+      "reason": "CI and repository rules",
+      "paths": [".github/**", ".githooks/**", ".husky/**", "**/lefthook.yml", "**/.pre-commit-config.yaml", "**/CODEOWNERS", "**/.gitattributes", "**/.gitmodules"]
+    },
+    {
+      "reason": "agent rules, skills and hooks",
+      "paths": ["**/.claude/**", "**/.claude-plugin/**", "**/.agents/**", "**/.cursor/**", "**/.codex/**", "**/.grok/**", "**/.mcp.json", "**/AGENTS.md", "**/CLAUDE.md", "**/SKILL.md", "REVIEW.md"]
+    },
+    {
+      "reason": "role charters and process",
+      "paths": ["docs/roles/**", "docs/ROLES.md", "docs/product/working-agreement.md", "docs/blueprint/**"]
+    },
+    {
+      "reason": "scripts, including the checks",
+      "paths": ["**/scripts/**"]
+    },
+    {
+      "reason": "lint, test and build configuration",
+      "paths": ["**/eslint.config.*", "**/.eslintrc*", "**/.eslintignore", "**/.prettierrc*", "**/prettier.config.*", "**/.stylelintrc*", "**/stylelint.config.*", "**/biome.json*", "**/tsconfig*.json", "**/vitest.*", "**/vite.config.*", "**/jest.config.*", "**/playwright.config.*", "**/next.config.*", "**/turbo.json", "**/vercel.json", "**/vercel.ts"]
+    },
+    {
+      "reason": "dependencies",
+      "paths": ["**/package.json", "**/pnpm-lock.yaml", "**/pnpm-workspace.yaml", "**/package-lock.json", "**/yarn.lock", "**/bun.lock", "**/bun.lockb", "**/.npmrc", "**/.pnpmfile.*", "**/patches/**"]
+    },
+    {
+      "reason": "database migrations and access rules",
+      "paths": ["**/migrations/**", "**/drizzle/**", "**/drizzle.config.*", "**/supabase/config.toml"]
+    }
+  ],
+  "low": ["**/*.md", "docs/**/*.png", "docs/**/*.jpg", "docs/**/*.jpeg", "docs/**/*.webp", "docs/**/*.svg", "LICENSE"]
+}

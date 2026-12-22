@@ -49,6 +49,7 @@ Claude Code skills live in the product repo (`.claude/skills/<name>/SKILL.md`), 
 | No personal data under `docs/research/interviews/` (emails, phone numbers, contact links, profile links, name and contact fields, files not named `<date>-<label>.md`) | Personal data in git | Built: `pnpm check:personal-data` |
 | Each `docs/opportunities/*.md` has all sections filled before its gate (the `stage` in its front matter says which gate) | Gates passed on missing evidence | Built: `pnpm check:opportunities` |
 | The shared agent rules block in `AGENTS.md` and the copies in `.agents/factory/` are not edited by hand | Shared rules drifting per product | Built: `pnpm check:factory-rules`; whether the copy is behind agents-factory is checked there with `node scripts/sync-agents.mjs <product> --check` ([`plugin/README.md`](../../plugin/README.md)) |
+| A pull request's risk tier, from the files it touches, and what that tier needs | A change to CI, agent rules, checks, dependencies or migrations passing as routine | Built: the "Governance gate" workflow, copied into each product with the governance kit ([`governance/README.md`](../../governance/README.md)). It runs from the default branch, so a pull request cannot change its own judge |
 | The outcome metric's analytics events are sent | Launching without a way to measure | To build, per product, once its metric and event exist |
 
 ### Running the checks

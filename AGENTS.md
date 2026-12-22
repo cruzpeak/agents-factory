@@ -6,10 +6,10 @@ The framework and template a new product starts from: process documents, templat
 
 - `pnpm install`
 - `pnpm checks`: the process checks (`pnpm check:design`, `check:raw-colours`, `check:personal-data`, `check:opportunities`, `check:factory-rules` run one each)
-- `pnpm sync-agents <product-dir> [--check]`: copy the shared agent rules into a product clone, or check that its copy is current ([`plugin/README.md`](plugin/README.md))
-- `pnpm test:checks`: tests of the checks themselves
+- `pnpm sync-agents <product-dir> [--check]`: copy the shared agent rules and the governance kit into a product clone, or check that its copy is current ([`plugin/README.md`](plugin/README.md), [`governance/README.md`](governance/README.md)). `--only rules` or `--only governance` does one part
+- `pnpm test:checks`: tests of the checks and of the governance gate
 
-Run both before opening a pull request that touches `scripts/checks/`, `scripts/sync-agents.mjs`, a template the checks read, a skill or `plugin/`.
+Run both before opening a pull request that touches `scripts/checks/`, `scripts/sync-agents.mjs`, a template the checks read, a skill, `plugin/` or `governance/`.
 
 ## Workflow
 
@@ -28,3 +28,4 @@ Run both before opening a pull request that touches `scripts/checks/`, `scripts/
 - A change that a product repo should copy (a blueprint rule, template, skill or check) adds an entry at the top of `CHANGELOG.md` in the same pull request.
 - When a template changes (`design-template.md`, `opportunity-template.md`), change the check that reads it and its tests in the same pull request.
 - The rules every agent follows in every product live in `plugin/AGENTS.md`, with their playbooks in `plugin/playbooks/`. A skill in `plugin/skills/` only points at its playbook: change the steps in the playbook, never in the skill.
+- The governance kit in `governance/` runs in the products, not here. The gate judges untrusted pull requests with the product's token: it only reads, runs nothing from the pull request, and uses no packages. Keep it that way, and add a test for every way around it that you find.
