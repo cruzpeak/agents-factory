@@ -1,0 +1,6 @@
+{
+  "name": "factory",
+  "description": "Shared agent rules from agents-factory: when to save knowledge, where it goes, and how to write it, with one skill per playbook.",
+  "author": { "name": "cruzpeak" },
+  "repository": "https://github.com/cruzpeak/agents-factory"
+}

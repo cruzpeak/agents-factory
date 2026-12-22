@@ -1,0 +1,12 @@
+{
+  "name": "cruzpeak-factory",
+  "owner": { "name": "cruzpeak" },
+  "description": "The shared rules, playbooks and skills every agent follows, from agents-factory.",
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./plugin",
+      "description": "Shared agent rules: when to save knowledge, where it goes, and how to write it. Skills for capturing a note, recording a decision, logging an incident and wrapping up a session."
+    }
+  ]
+}

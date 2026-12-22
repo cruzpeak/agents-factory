@@ -1,0 +1,39 @@
+name: Checks
+
+# The process checks from docs/blueprint/loops-and-tools.md: DESIGN.md is valid, no raw
+# colours in components, no personal data in interview notes, opportunities filled before
+# their gate. Each one skips itself until the files it reads exist, so the same workflow
+# runs in agents-factory and in every product created from it. No secrets.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # No version input: pnpm/action-setup reads it from `packageManager` in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Test the checks themselves
+        run: pnpm test:checks
+      - name: Run the checks
+        run: pnpm checks

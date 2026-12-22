@@ -1,0 +1,25 @@
+{
+  "name": "agents-factory",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The framework a new product starts from. A product keeps these scripts and merges its own app's scripts and dependencies into this file.",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "checks": "node scripts/checks/run-all.mjs",
+    "check:design": "node scripts/checks/run-all.mjs design-md",
+    "check:raw-colours": "node scripts/checks/run-all.mjs raw-colours",
+    "check:personal-data": "node scripts/checks/run-all.mjs personal-data",
+    "check:opportunities": "node scripts/checks/run-all.mjs opportunities",
+    "check:factory-rules": "node scripts/checks/run-all.mjs factory-rules",
+    "sync-agents": "node scripts/sync-agents.mjs",
+    "test:checks": "node --test \"scripts/checks/*.test.mjs\""
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
