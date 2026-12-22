@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-22 Lean agent rules
+
+- **What changes:** the shared rules every session loads are one short list, and the table of where knowledge goes moved into the `wrap-up` playbook. `wrap-up` runs when a session changed or learned something, not after every question. The branch rule covers product repositories only. An agent is done when its pull request is ready for review; the owner merges. The eight process skills state goals, gates and output forms instead of steps, and `ui-review` and `prototype` check each theme `DESIGN.md` defines. The review checklist lives in `REVIEW.md`, and `AGENTS.md` points every reviewer to it.
+- **Why:** current models need fewer steps, and some rules contradicted each other ("done" meant merged, but agents never merge). Based on [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/).
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`. Copy `.claude/skills/` if the product has it. Move the review checklist from `AGENTS.md` to `REVIEW.md` and reword the Definition of Done (`agents-template.md`, `review-template.md`). If the owner's own agent setup does not name their notes repository, name it in the product's `AGENTS.md`, unless that repository is public.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-20 Owner role instead of a name, generic notes repository
 
 - **What changes:** the process says "the owner" (the person who decides and merges) instead of naming one person. The capture-note playbook writes to the owner's private notes repository, whose address lives in the owner's own agent setup, not in the rules. How the plugin and sync script work is now in `plugin/README.md`.

@@ -1,19 +1,11 @@
 # Log an incident
 
-**Use it when** something broke for users or the owner in production: the site was down, a flow failed, data was wrong or exposed. Not for a bug caught before release: that is a card.
+**Use it when** something broke in production for users or the owner. A bug caught before release is a card.
 
-**Template:** [`../templates/incident.md`](../templates/incident.md). **Destination:** the product's `docs/tech/incidents.md`, one living log, newest entry first, by pull request.
+1. Restore service first. Tell the owner at once if users are affected or data may be exposed.
+2. By pull request, add an entry at the top of `docs/tech/incidents.md` from [`incident.md`](../templates/incident.md): what users saw, start and end, cause, fix, follow-ups. If the file is missing, create it from the template and add it to `docs/INDEX.md`.
+3. Link each follow-up as a card or pull request. If the bug got past review, name the pull request that introduced it.
+4. If it led to a decision, also follow [`record-decision`](record-decision.md).
+5. Name the file under Changed in your handoff.
 
-## Steps
-
-1. Fix first, write second: restoring service comes before the log. Tell the owner at once when users are affected or data may be exposed.
-2. If `docs/tech/incidents.md` does not exist, create it with the header from the template and add it to `docs/INDEX.md`.
-3. Add one entry at the top from the template: what users saw, when it started and ended, the cause, the fix, and the follow-ups.
-4. Each follow-up is a card or a pull request, linked from the entry. If the bug got past review, the fix names the pull request that introduced it (agents-factory's feedback loop, "When a bug gets past review").
-5. If the incident led to a decision, also run `record-decision`.
-6. Name the file under Changed in your handoff.
-
-## Refuse
-
-- Blame: name what failed, not who.
-- Personal data, secrets, or raw logs with user details: summarise them.
+**Refuse:** blame (name what failed, not who); personal data, secrets or raw logs with user details (summarise them).

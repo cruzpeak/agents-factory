@@ -1,17 +1,18 @@
 # Wrap up a session
 
-**Use it when** a session or a card ends, before your last reply or handoff. **Template:** none. **Destination:** wherever each item belongs.
+**Use it when** a session or card that changed or learned something ends, before the last reply or handoff.
 
-## Steps
+1. List what you learned that is not recorded yet, including what the owner said about how they work. Save each item:
 
-1. List what you learned in this session that is not already in the pull request, the card or a document: decisions, facts, surprises, things the owner said about how they work.
-2. Route each item with the table in "Saving knowledge" of the shared rules:
-   - a product decision: `record-decision`;
-   - something that broke for users: `log-incident`;
-   - another fact about one product: edit the document `docs/INDEX.md` points to, in the open pull request;
-   - about the owner or several products: `capture-note`;
-   - about how the agents work: the friction note in your handoff, or a pull request to agents-factory;
-   - only useful for this task: drop it.
-3. If the card reached Done, write its entry in the milestone's journal (`docs/milestones/milestone-<n>-journal.md`).
-4. Check the documents your work touched are in the pull request.
-5. In your last reply or handoff, say what you saved and where, and what you did not verify.
+| If it is... | It goes to |
+| --- | --- |
+| A product decision | `docs/product/decisions.md`, by pull request: [`record-decision`](record-decision.md) |
+| Something that broke for users | `docs/tech/incidents.md`, by pull request: [`log-incident`](log-incident.md) |
+| Another fact about one product | The document `docs/INDEX.md` points to, by pull request |
+| How agents or the process work | agents-factory: a friction note in your handoff, or a pull request there |
+| About the owner, or several products | The owner's private notes repository, `_inbox/`: [`capture-note`](capture-note.md) |
+| Only useful for this task | Nowhere |
+
+2. If a card reached Done and the product has milestones, add its entry to `docs/milestones/milestone-<n>-journal.md`.
+3. Check the documents your work touched are in the pull request.
+4. In the last reply or handoff, say what you saved, where, and what you did not verify.

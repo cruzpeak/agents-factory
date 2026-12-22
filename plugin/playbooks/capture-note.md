@@ -1,23 +1,13 @@
 # Capture a note
 
-**Use it when** you learn something about the owner (a preference, a habit, how they want things done) or something that spans several products. Not for a fact about one product: that goes in the product's repository.
+**Use it when** you learn something about the owner (a preference, a habit) or that spans several products. A fact about one product goes in that product's document instead.
 
-**Template:** [`../templates/note.md`](../templates/note.md). **Destination:** the owner's private notes repository, folder `_inbox/`, committed straight to its default branch.
+**Destination:** `_inbox/` in the owner's private notes repository, straight on its default branch. The address is in the owner's setup (personal agent instructions or account memory). If you cannot find it, ask once; never guess.
 
-The notes repository's address is not written here: it is in the owner's own setup (their personal agent instructions or account memory). If you cannot find it, ask the owner once and do not guess.
+1. Read that repository's `AGENTS.md`, if any; it wins over this playbook.
+2. Run `git pull --ff-only`. If it fails, stop and tell the owner.
+3. Search for a note on the topic and add to it. Otherwise copy [`note.md`](../templates/note.md) to `_inbox/<topic>.md`, lowercase with hyphens.
+4. Fill the header and write three to ten lines, with the source and the products touched.
+5. Commit only that file with a general message (`Add inbox note`), push, and confirm it worked.
 
-## Steps
-
-1. Check it is not about one product. If it is, update that product's document by pull request instead.
-2. Get the notes repository: use the local clone the owner's setup names, or clone it in a cloud session. Read its `AGENTS.md` if it has one and follow it: its rules on headers, names, links and privacy win over this playbook.
-3. Run `git pull --ff-only`. If it fails, stop and tell the owner.
-4. Look for an existing note on the topic first (search the repository). If one exists, add to it instead of starting a new one.
-5. Copy the template to `_inbox/<slug>.md`, lowercase with hyphens, named for the topic (`prefers-one-question-at-a-time.md`).
-6. Fill the header and write three to ten lines: what you learned, where it came from (the conversation, the pull request), and which products it touches.
-7. Commit only that file, with a general message (`Add inbox note`), and push. Confirm the push worked.
-
-## Refuse
-
-- Secrets, passwords, card or ID numbers.
-- Guesses: write only what the owner said or what you saw, and say which.
-- Anything copied from the notes repository's personal areas into another place.
+**Refuse:** secrets, passwords, card or ID numbers; guesses (write only what the owner said or you saw, and say which); copying anything from the repository's personal areas elsewhere.

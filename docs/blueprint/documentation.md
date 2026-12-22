@@ -9,9 +9,9 @@ Each product's repository is its own vault: its documents are Markdown files in 
 ## The map
 
 ```text
-AGENTS.md            how to work in this repo: commands, Definition of Ready and Done, review checklist
+AGENTS.md            how to work in this repo: commands, Definition of Ready and Done
 DESIGN.md            the design system (tools and checks read it here)
-REVIEW.md            review-only rules for Claude's code review
+REVIEW.md            the review checklist, for every reviewer
 docs/
   INDEX.md           start here: every active document, by stage, one line each
   product/

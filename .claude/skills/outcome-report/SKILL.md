@@ -5,25 +5,18 @@ description: Reads the outcome metric before and after a launch from the product
 
 # Outcome report
 
-Run by the Product agent in phase 6, woken weekly for 4 weeks after a launch (the Outcome loop in `docs/blueprint/loops-and-tools.md`). The owner decides keep, iterate or stop; this report gives them what they need to decide.
+Run by the Product agent in phase 6, weekly for 4 weeks after a launch. **Goal:** the owner can decide keep, iterate or stop on real numbers.
 
-## Inputs
+## Sources
 
-- The opportunity file: the outcome metric and its target (Assessment, question 4), and the launch date.
-- The analytics: PostHog is the standard, Vercel Analytics the fallback. Read with a read-only key from the environment, never printed or committed; if there is none, ask the owner for an export of the numbers. Never guess a number.
-- Session files from the early-user interviews in `docs/research/interviews/`.
-- Errors since the launch (the error tracker or the deployment logs, if the product has them).
+- **Metric and target:** exactly as the opportunity file defines them (Assessment, question 4): the event, who counts, the window. If the event is not being sent, stop and say so; the launch cannot be judged.
+- **Analytics:** PostHog, or Vercel Analytics as the fallback, with a read-only key from the environment, never printed or committed. No key: ask the owner for an export. Never guess a number.
+- **Users:** early-user session files in `docs/research/interviews/`.
+- **Errors since launch:** the error tracker or deployment logs, if the product has them.
 
-## Steps
+## Output
 
-1. **Define the metric** exactly as the opportunity does: the event, who counts, the window. If the event is not being sent, stop and say so: the launch cannot be judged without it.
-2. **Before**: the metric over the 4 weeks before the launch (or "no baseline", and why).
-3. **After**: the metric for each week since the launch, with how many people it covers. Small numbers are reported as counts, not percentages.
-4. **What users said**: 3 to 5 quotes from the early-user sessions, linked, with labels only.
-5. **Errors and surprises** since the launch.
-6. **Recommendation**: keep (the need is validated), iterate (back to phase 4, saying what to change) or stop (back to phase 2, or end), with the reason in two lines. Say how sure you are and what would change your mind; a moving number is not proof by itself when the sample is small or something else changed at the same time.
-
-Add the entry to `docs/product/outcomes.md`, newest first, under its "Measures" table (every event the product sends: name, what it counts, baseline, dashboard link; started in onboarding step 5 and kept current here):
+An entry in `docs/product/outcomes.md`, newest first, under the "Measures" table. Keep that table current: every event sent, what it counts, baseline, dashboard link.
 
 ```markdown
 ## <opportunity slug>, launched <date>
@@ -36,6 +29,11 @@ Add the entry to `docs/product/outcomes.md`, newest first, under its "Measures" 
 **Decision:** <left for the owner>
 ```
 
-## Hand it over
+- **Before** covers the 4 weeks before launch, or says "no baseline" and why.
+- **After** gives each week with how many people it covers. Report small numbers as counts, not percentages.
+- **Users said** has 3 to 5 linked quotes, with labels only.
+- **Recommendation** is keep (need validated), iterate (back to phase 4, saying what to change) or stop (back to phase 2, or end), with the reason in two lines, how sure you are and what would change your mind. A moving number is not proof when the sample is small or something else changed at the same time.
 
-Open a pull request and write the Launch handoff (`handoff` skill): from Product to the owner, carrying the entry. In week 4 the handoff is a Decision for the owner with keep, iterate and stop as the options and your recommendation marked. His decision goes in the entry and in `docs/product/decisions.md`.
+## Hand over
+
+Open a pull request and send the Launch handoff (`handoff` skill) from Product to the owner, with the entry. In week 4 it is a Decision with keep, iterate and stop as options and your recommendation marked. The owner's decision goes in the entry and in `docs/product/decisions.md`.
