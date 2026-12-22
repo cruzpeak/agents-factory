@@ -5,28 +5,22 @@ description: Drafts an opportunity assessment from a product idea (phase 1, Fram
 
 # Opportunity assessment
 
-Phase 1 of the blueprint (`docs/blueprint/README.md`, "1. Frame the opportunity"). Run by the Product agent. The output is one file per problem, approved by the owner at the Frame gate.
+Run by the Product agent in phase 1 (`docs/blueprint/README.md`, "1. Frame the opportunity"). **Goal:** one honest page the owner can approve or send back at the Frame gate.
 
-## Inputs
+**Inputs:** the idea and where it came from; `docs/product/vision.md` if it exists; earlier opportunities; for a client, their brief and their answers to `docs/blueprint/questionnaire.md`.
 
-- The idea, and where it came from (the owner, a user, the client, monitoring).
-- `docs/product/vision.md`, if it exists, and earlier opportunities in `docs/product/`.
-- For a client: their answers to the intake questionnaire (`docs/blueprint/questionnaire.md`) and their brief.
+## Output
 
-## Steps
+`docs/opportunities/<slug>.md`, copied from `docs/blueprint/opportunity-template.md`, which says what each section holds. One problem per file. The slug names the problem, not the solution (`repeat-questions.md`, not `chatbot.md`).
 
-1. Pick a short slug for the problem, not the solution (`repeat-questions.md`, not `chatbot.md`).
-2. Copy `docs/blueprint/opportunity-template.md` to `docs/opportunities/<slug>.md`. Keep `stage: draft`. Set `client: true` when there is a client.
-3. Answer the 10 questions of the Assessment, one line each. Use only what you know from the inputs. Where you do not know, write "unknown, to test" and add the guess to the assumptions. Never invent a number: give its source, or say it is a guess.
-4. Under "Assumptions to test", list every assumption behind the answers, riskiest first, each tagged **value**, **usability**, **feasibility** or **viability** (the four risks in the blueprint).
-5. Under "Who to interview", name the segment, 5 to 8 people, and where to find them (the recruiting table in `docs/blueprint/interviews.md`). The `interview-prep` skill writes the screener and script later.
-6. For a client, fill "Client brief" with their goals and what they sign. For our own products, delete that section.
-7. Leave Evidence, Prototype, Story map and Decision as they are. They are filled in phase 4.
-8. Run `pnpm check:opportunities` with `stage: gate-1`. Fix every finding, then keep `stage: gate-1`.
-9. Open a pull request with the file, and write the Frame handoff with the `handoff` skill: from Product to the owner, carrying the 10 answers, the assumptions and who to interview. The owner approves, or sends it back with a reason.
+- **The 10 answers:** one line each, from the inputs only. Where you do not know, write "unknown, to test" and add the guess to the assumptions. Never invent a number: give its source, or say it is a guess. Question 10 is a recommendation; the owner decides.
+- **Assumptions:** riskiest first, each tagged value, usability, feasibility or viability.
+- **Who to interview:** the segment, 5 to 8 people, and where to find them (recruiting table in `docs/blueprint/interviews.md`).
+- **Client brief:** with a client, set `client: true` and write their goals and what they sign; otherwise delete the section.
+- **Evidence, Prototype, Story map, Decision:** leave until phase 4.
+- No personal data: "Past client A", not a name.
 
-## Rules
+## Gates
 
-- One problem per file. An idea that hides two problems becomes two files.
-- Question 10 is a recommendation, not the decision: The owner decides at the gate.
-- No personal data: say "Past client A", not a person's name.
+- `stage: draft` while writing, then `stage: gate-1`. Fix every finding of `pnpm check:opportunities`.
+- Open a pull request and send the Frame handoff (`handoff` skill) from Product to the owner, with the 10 answers, the assumptions and who to interview.

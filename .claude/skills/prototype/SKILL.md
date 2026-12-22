@@ -5,27 +5,27 @@ description: Builds a clickable prototype on a preview branch (phase 4) that fol
 
 # Prototype
 
-Run by the Designer agent (Claude Code, Design run) in phase 4. A prototype is the cheapest thing that answers a question with users (blueprint principle 4). It is not the product.
+Run by the Designer agent in phase 4. **Goal:** the cheapest clickable thing that answers one question with users. It is not the product.
 
-## Inputs
+**Inputs:** the opportunity file (the assumptions, and which risk this answers, usually value or usability), `DESIGN.md`, `docs/product/users.md`, and the story map if there is one.
 
-- The opportunity file: the assumptions to test, and which risk this prototype answers (usually value or usability).
-- `DESIGN.md` and `docs/product/users.md`.
-- The story map, if there is one: build only the steps the test needs.
+## Limits
 
-## Steps
+- Work on `prototype/<slug>`, never merged into `main`: delivery builds the idea properly from cards, unless the product decides to keep parts.
+- Build one path, only the steps the test needs; stub the rest.
+- Use real content from the interviews, never lorem ipsum or fake numbers that look real.
+- No analytics, unless it is a fake door or landing page measuring sign-ups: then the product's PostHog project, or Vercel Analytics as the fallback.
+- Avoid the generated-design reflexes listed at the end of `docs/blueprint/brand-to-design.md`.
 
-1. **Branch.** Work on `prototype/<slug>`, a preview branch. Prototype code is not merged into `main`; if the idea passes, delivery builds it properly from cards. (Simplest reading of "a prototype on a preview deployment"; a product can decide to keep parts.)
-2. **Pass 1, frame the job.** Write in two lines who uses this screen, on what device, and what they must get done. Every element serves that job.
-3. **Pass 2, choose the composition.** Name the obvious layout, then reject it unless the content earns it. Mobile first, at 390 px.
-4. **Pass 3, apply the system.** Tokens from `DESIGN.md` only (`pnpm check:raw-colours`), its type scale, radii and voice. Real content from the interviews, never lorem ipsum or fake numbers that look real.
-5. **Pass 4, inspect and revise.** Render at 390, 768 and 1280 px in light and dark. Fix the biggest defect; repeat until none is left at that level, at most 3 passes. Run `/web-interface-guidelines` on the screens.
-6. **States.** Cover what the test will hit: empty, loading, error, long text, both themes, 390 px.
-7. **Deploy.** Push the branch so Vercel builds a preview deployment. Check the link works logged out, on a phone width.
-8. **Hand it over** with the `handoff` skill, from Designer to Product: the prototype link, the states covered, the `DESIGN.md` sections used, and the tasks for the usability test (for `interview-prep`).
+## Four passes, in order
 
-## Rules
+1. **Frame the job** in two lines: who uses this screen, on what device, what they must get done. Every element serves that.
+2. **Choose the composition.** Name the obvious layout and reject it unless the content earns it. Mobile first, at 390 px.
+3. **Apply the system.** Only `DESIGN.md`'s tokens (`pnpm check:raw-colours`), type scale, radii and voice.
+4. **Inspect and revise** at 390, 768 and 1280 px in each theme `DESIGN.md` defines, with `/web-interface-guidelines`. Fix the biggest defect and repeat, at most 3 passes.
 
-- Build only what the test needs: one path through, with the rest stubbed.
-- Analytics are not needed in a prototype unless it is a fake door or landing page measuring sign-ups; then use the product's PostHog project (Vercel Analytics as the fallback).
-- Avoid the generated-design reflexes in `docs/blueprint/brand-to-design.md`: centred hero over a card grid, nested cards, all-caps labels, decorative gradients and glows, fake data, hype words.
+## Gates
+
+- The states the test will hit are covered: empty, loading, error, long text, each theme, 390 px.
+- The Vercel preview link works logged out, at phone width.
+- Hand over with the `handoff` skill, from Designer to Product: the link, the states covered, the `DESIGN.md` sections used, and the usability tasks (for `interview-prep`).

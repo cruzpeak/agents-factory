@@ -188,7 +188,7 @@ Copy this list into the handoff that closes the onboarding and tick each line wi
 - [ ] The analytics account exists, and the outcome metric and its events are written down
 - [ ] `docs/milestones/milestone-1.md` is approved and its cards are on the board
 - [ ] `docs/product/working-agreement.md` is merged
-- [ ] `docs/INDEX.md` lists every document above, and `AGENTS.md` has the product's commands, Definition of Ready and Done, and review checklist
+- [ ] `docs/INDEX.md` lists every document above, and `AGENTS.md` has the product's commands, Definition of Ready and Done, and points to the review checklist in `REVIEW.md`
 - [ ] No names, emails or phone numbers anywhere in the repository
 
 **Done when:** every line is ticked. The product then runs on the [blueprint](blueprint/README.md) from its current phase, and the first card can move to Refining.

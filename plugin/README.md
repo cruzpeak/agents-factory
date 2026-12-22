@@ -24,7 +24,7 @@ plugin/                           the plugin "factory"
     capture-note.md               about the owner or several products, to the notes repository's _inbox/
     record-decision.md            to the product's docs/product/decisions.md, and an ADR when needed
     log-incident.md               to the product's docs/tech/incidents.md
-    wrap-up.md                    end of a session: route everything learned
+    wrap-up.md                    end of a session that changed or learned something: route it
   templates/
     note.md                       one note
     incident.md                   the product's incident log
@@ -33,13 +33,13 @@ scripts/sync-agents.mjs           copies the shared rules into a product reposit
 scripts/checks/factory-rules.mjs  fails when a product's copy was edited by hand
 ```
 
-The shared rules ([`AGENTS.md`](AGENTS.md)) have five sections: before you start, working, reporting, saving knowledge, and writing style. The product's own `AGENTS.md` wins where the two differ. A skill never repeats its playbook's steps: a change to a procedure is a change to its playbook.
+The shared rules ([`AGENTS.md`](AGENTS.md)) are one short list, because every session loads them; where knowledge goes is in the `wrap-up` playbook, which loads only when needed. The product's own `AGENTS.md` wins where the two differ. A skill never repeats its playbook's steps: a change to a procedure is a change to its playbook.
 
 ## How each tool gets the rules
 
 | Tool | Rules | Playbooks | Skills |
 | --- | --- | --- | --- |
-| Claude Code, local and cloud | The block in the product's `AGENTS.md` (through `CLAUDE.md` → `@AGENTS.md`) | The plugin, and the copies in `.agents/factory/` | The plugin: `/factory:capture-note`, `/factory:record-decision`, `/factory:log-incident`, `/factory:wrap-up` |
+| Claude Code, local and cloud | The block in the product's `AGENTS.md` (through `CLAUDE.md` → `@AGENTS.md`) | The plugin, and the copies in `.agents/factory/` | Where the plugin is installed: `/factory:capture-note`, `/factory:record-decision`, `/factory:log-incident`, `/factory:wrap-up` |
 | Other agents that read `AGENTS.md` | The block in `AGENTS.md` | The copies in `.agents/factory/` | None needed: they follow the playbooks directly |
 
 ## One-time setup

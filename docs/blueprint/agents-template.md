@@ -15,6 +15,7 @@ It holds only what is true about this product. The rules every agent follows eve
 - `pnpm install`, `pnpm dev` (port <n>)
 - `pnpm checks`, `pnpm test`, <lint, typecheck, build>
 - Test accounts and environment variables: <where they are described; values never in git>
+- The owner's notes repository, where `capture-note` writes: <address, unless the owner's own agent setup names it; leave it out of a public repository>
 
 ## Workflow
 
@@ -27,14 +28,15 @@ A card moves to Ready when it has: the problem and the user it serves, acceptanc
 
 ## Definition of Done
 
-Code and tests merged, checks green, QA verdict on staging with evidence, outcome events firing when the card has them, documents updated, the entry in the milestone's journal written, handoff written.
+An agent's part is done when the pull request is ready for review, checks are green, documents are updated and the handoff is written. The owner merges.
 
-## Review checklist
+The card is Done when it is merged, with a QA verdict on staging with evidence, outcome events firing when the card has them, and its entry in the milestone's journal.
 
-- **Blocker:** wrong behaviour, missing test for a criterion, security or personal-data issue, breaks `DESIGN.md`, a document left out of date.
-- **Nit:** naming, style, small refactors. Nits never block; say "nit:".
+## Reviewing
+
+Every reviewer, Claude or Grok, follows [`REVIEW.md`](REVIEW.md): blockers, nits and what to report.
+
 - Verdict lines: `<Role>: APPROVED at <sha>` or `<Role>: CHANGES NEEDED at <sha>`, then the signature line.
-- Say what was deliberately deferred, and where it is tracked.
 
 ## Rules
 

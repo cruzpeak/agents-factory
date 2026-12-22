@@ -16,6 +16,22 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-22 Safeguards for work and secrets
+
+- **What changes:** two shared rules are added: agents do not discard work (`git reset --hard`, `git clean`, plain `--force` push), and they do not print or commit secrets. This repository also gets a `.claude/settings.json` that blocks those commands, reading `.env` files, merging and pushing to `main` in Claude Code.
+- **Why:** several agents share one machine and its clones, so discarded work may be someone else's. A setting backs up the sentence, but not every session loads settings, so both exist.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`. Copy `.claude/settings.json` too, adjusted to the product's branches and tools; try one blocked command afterwards.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
+## 2026-12-22 Lean agent rules
+
+- **What changes:** the shared rules every session loads are one short list, and the table of where knowledge goes moved into the `wrap-up` playbook. `wrap-up` runs when a session changed or learned something, not after every question. The branch rule covers product repositories only. An agent is done when its pull request is ready for review; the owner merges. The eight process skills state goals, gates and output forms instead of steps, and `ui-review` and `prototype` check each theme `DESIGN.md` defines. The review checklist lives in `REVIEW.md`, and `AGENTS.md` points every reviewer to it.
+- **Why:** current models need fewer steps, and some rules contradicted each other ("done" meant merged, but agents never merge). Based on [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/).
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`. Copy `.claude/skills/` if the product has it. Move the review checklist from `AGENTS.md` to `REVIEW.md` and reword the Definition of Done (`agents-template.md`, `review-template.md`). If the owner's own agent setup does not name their notes repository, name it in the product's `AGENTS.md`, unless that repository is public.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Governance kit: risk gate
 
 - **What changes:** every pull request in a product shows a risk tier (Low, Medium, High) decided by the files it touches, not by an agent. High covers CI, hooks, skills, agent rules, charters, scripts, configuration, dependencies and migrations, plus the paths the product adds. A High pull request says in its description what it loosens (`Loosens: ...`). The gate runs from the default branch, so a pull request cannot change its own judge. The owner still merges everything.

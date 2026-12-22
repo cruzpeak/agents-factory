@@ -1,43 +1,14 @@
 # Shared agent rules
 
-The rules every agent follows in every product, from [agents-factory](https://github.com/cruzpeak/agents-factory/blob/main/plugin/AGENTS.md). Edit them there, never in a copy: products receive them through `scripts/sync-agents.mjs`. The product's own `AGENTS.md` adds what is true about that product, and wins where the two differ.
+Edit these in [agents-factory](https://github.com/cruzpeak/agents-factory/blob/main/plugin/AGENTS.md), never in a copy. The product's own `AGENTS.md` wins where they differ.
 
-## Before you start
-
-Read the product's `AGENTS.md`, `docs/INDEX.md`, your charter in `docs/roles/` and what the card links to.
-
-## Working
-
-- Create a branch before the first edit. One change per branch. Open a draft pull request; agents never merge. Pull request titles follow Conventional Commits.
-- Update the documents a change touches in the same pull request.
-- When two readings of a request would lead to different work, ask. Otherwise take the likely reading, say the assumption in one line, and carry on.
-- Stop only the processes you started. Stop a server by its own port or saved process id, never with `pkill -f` or `killall`.
-
-## Reporting
-
-- Show evidence: the command and its result, the screenshot, the link. Never "should work".
-- Always say what you did not verify, and why. A check that did not run is not a pass.
-- Report a finished pull request as "ready for review", never "ready to merge".
-
-## Saving knowledge
-
-Before you end, ask where what you learned belongs:
-
-| If it is... | It goes to | Playbook |
-| --- | --- | --- |
-| A decision about the product | The product's `docs/product/decisions.md`, by pull request | [`record-decision`](playbooks/record-decision.md) |
-| Something that broke for users | The product's `docs/tech/incidents.md`, by pull request | [`log-incident`](playbooks/log-incident.md) |
-| Another fact about one product (code, users, design) | The document `docs/INDEX.md` points to for it, by pull request | none: edit that document |
-| About how the agents or the process work | agents-factory, through the feedback loop | none: a friction note or a pull request there |
-| About the owner, or spanning several products | The owner's private notes repository, in `_inbox/` | [`capture-note`](playbooks/capture-note.md) |
-| Only useful for this task | Nowhere: the card, the handoff or the pull request holds it | none |
-
-At the end of every session, run [`wrap-up`](playbooks/wrap-up.md). In Claude Code each playbook is also a skill (`/factory:<name>`). Elsewhere, follow the copy in `.agents/factory/playbooks/`.
-
-## Writing style
-
-- Plain language, short sentences, one idea per line. Lead with the result.
-- Lists and tables before prose. One to two screens per document.
-- Name people by role or label, never by contact details.
-- Plain relative Markdown links, never `[[wikilinks]]`.
-- Write in the language the document already uses; English for new documents unless the product says otherwise.
+- Read `docs/INDEX.md`, and your charter in `docs/roles/` and the card's links if they exist.
+- In product repositories: branch before the first edit, one change per branch, draft pull request with a Conventional Commits title, touched documents updated in it. Agents never merge; the owner approves by merging.
+- Ask when two readings lead to different work. Otherwise take the likely one, state it in one line and carry on.
+- Stop only processes you started, by port or saved process id, never `pkill -f` or `killall`: other agents share the machine.
+- Do not discard work: no `git reset --hard`, `git clean` or plain `--force` push. After a rebase, use `--force-with-lease` on your own branch.
+- Secrets stay in env files outside git. Do not print or commit them.
+- Show evidence (command and result, screenshot, link), never "should work". Say what you did not verify and why; a check that did not run is not a pass. Say "ready for review", never "ready to merge".
+- Plain language, short sentences, result first. Documents: lists and tables before prose, one to two screens, relative Markdown links, never `[[wikilinks]]`, in their own language (new ones in English unless the product says otherwise).
+- Name people by role or label, never contact details.
+- If production breaks, open [`log-incident`](playbooks/log-incident.md). If the owner states a preference or habit, open [`capture-note`](playbooks/capture-note.md). If a session changed or learned something, end with [`wrap-up`](playbooks/wrap-up.md): it says where knowledge goes. The factory plugin, where installed, offers playbooks as `/factory:<name>`.

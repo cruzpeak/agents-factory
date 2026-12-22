@@ -110,7 +110,7 @@ Limits:
 - It needs bug history. agents-factory has no code and the CruzPeak site starts from scratch, so the first trial is on a product that already has bug history.
 - Scores are comparable from about 20 bug-introducing pull requests and as many healthy ones. Below that, a proposal says "rough picture only".
 - It runs in Claude Code in a terminal, on a Claude subscription (no API key), version 2.1.346 or later, with telemetry on, in a full clone. It counts toward the subscription's usage and is in public beta.
-- It tunes Claude's review only. Grok Bot's reviews follow `AGENTS.md`'s review checklist and are not measured by it.
+- It tunes Claude's review only. Grok Bot's reviews follow the same `REVIEW.md` and are not measured by it.
 
 ## How products pick up factory changes
 
