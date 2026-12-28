@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-28 Reviewers load the author's skills
+
+- **What changes:** before reviewing, every reviewer, any tool, reads `AGENTS.md`, `REVIEW.md`, the `evidence` skill and every skill or area rule that matches the changed files, from the base branch. A pull request that changes those instructions is not judged by its own new rules. The review ends with `Skills read:` and the base SHA.
+- **Why:** authors and reviewers worked from different instructions, and Grok bots do not load repository skills by themselves, so nobody could tell which rules a review had applied.
+- **Copy:** add the "Before reviewing" section of `docs/blueprint/review-template.md` to the product's `REVIEW.md`. It names `.agents/skills/evidence/SKILL.md`, so the product needs that skill first. Name `REVIEW.md` in the message or routine prompt that asks a bot for a review.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Drafts and titles follow the product
 
 - **What changes:** the shared rules no longer force draft pull requests or Conventional Commits titles. A pull request is a draft when the product says so, and its title follows the product's convention, Conventional Commits when it names none.
