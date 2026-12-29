@@ -27,7 +27,7 @@ Approved by the owner on <date>.
 | Order of the backlog within what the owner approved | Product agent | |
 | How a card is built | Developer, within the Tech Lead's approach | |
 | Whether code is good enough to merge | Reviewers give verdicts; the owner merges | Developer |
-| Whether a merge works on the preview or staging site | QA | |
+| Whether a card passes QA: on staging after the merge, or on the pull request's preview before it when there is no staging | QA | |
 | Changes to `DESIGN.md` | The owner | Designer |
 | Changes to this agreement or to a charter | The owner | Product agent |
 

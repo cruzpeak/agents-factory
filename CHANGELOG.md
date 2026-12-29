@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-29 One rule for when QA runs
+
+- **What changes:** QA checks every card on the last environment before production. A product with a staging site keeps QA after the merge. A product with previews only gets QA on the pull request's preview, after the reviews and before the merge; the owner merges after a pass, and a new commit needs QA again.
+- **Why:** the handoff table always put QA after the merge. Without a staging site that means checking production, and it contradicted [agents-board decision 37](https://github.com/cruzpeak/agents-board/blob/main/docs/product/decisions.md).
+- **Copy:** `docs/blueprint/`. In the product's `AGENTS.md`, add the QA line under Workflow and reword the Definition of Done (`agents-template.md`); update the QA lines of its working agreement and `docs/tech/release.md` if it has them.
+- **Pick up:** Recommended for a product with no staging site, Optional for the others.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Drafts and titles follow the product
 
 - **What changes:** the shared rules no longer force draft pull requests or Conventional Commits titles. A pull request is a draft when the product says so, and its title follows the product's convention, Conventional Commits when it names none.
