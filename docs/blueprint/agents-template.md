@@ -40,4 +40,6 @@ Every reviewer, Claude or Grok, follows [`REVIEW.md`](REVIEW.md): blockers, nits
 
 ## Rules
 
+- Before creating, changing or reviewing a screen, read `DESIGN.md` and `.claude/skills/build-ui/SKILL.md`, the default way we build interfaces. `DESIGN.md` wins where they differ.
+
 <Product-specific rules: stack, data, design, anything an agent would otherwise get wrong.>

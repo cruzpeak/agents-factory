@@ -1,5 +1,7 @@
 # From brand to design system
 
+The look is each product's own. How its screens are built is the same everywhere unless someone asks otherwise: that default is the [`build-ui`](../../.claude/skills/build-ui/SKILL.md) skill.
+
 How we take what the client and the users expect to see, and turn it into a design system of our own, written in one format we control ([`design-template.md`](design-template.md)). Every screen, and every agent that builds one, then follows the same file. The Designer agent runs this in phase 3; the owner and the client supply the inputs.
 
 ## 1. Brand intake
@@ -24,11 +26,11 @@ The Designer agent maps the intake onto the sections of the template, in this or
 
 1. **Brand position** (one paragraph): who, where, how it should feel. Agents fall back to it when a rule is missing.
 2. **Colours**: the brand colour becomes `accent`; the rest of the palette is built around it by role (surfaces, ink, lines, feedback), in light and dark, each pair checked for contrast (4.5:1 text, 3:1 controls). Brand colours that fail contrast are kept for the logo and large shapes only.
-3. **Type**: the brand's font if it has one and a licence; otherwise system fonts. One scale, sentence case.
+3. **Type**: the brand's font if it has one and a licence. Otherwise propose at most two families with an open licence, one with character for headlines and one very legible for the rest, and mark them as a proposal until the owner approves the sample screen. One scale, sentence case.
 4. **Space, radius, elevation**: a 4 px grid; radius and shadow chosen from the mood (sharp and flat for "precise", rounder for "friendly").
 5. **Voice**: how we write buttons, errors and empty states, from the three words.
 6. **Components and states**: buttons, fields, cards, every state (hover, focus, disabled, error, loading, empty).
-7. **Responsive rules**: mobile first; checked at 390, 768 and 1280 px.
+7. **Responsive rules**: keep the template's Layout section, which holds the `build-ui` defaults, and fill in what changes at each breakpoint. Change a default only when the owner or the client asked.
 
 ## 3. Prove it on one screen
 

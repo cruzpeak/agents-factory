@@ -114,7 +114,7 @@ The opportunity assessment answers, in one line each: (1) what problem does this
 | | |
 | --- | --- |
 | Who | Designer agent; the owner and the client supply references |
-| Activities | Brand intake (see [`brand-to-design.md`](brand-to-design.md)); mood references from products the users already trust; a first `DESIGN.md` from our template, with light and dark themes and breakpoints; one sample screen in both themes at 390, 768 and 1280 px |
+| Activities | Brand intake (see [`brand-to-design.md`](brand-to-design.md)); mood references from products the users already trust; a first `DESIGN.md` from our template, with light and dark themes and breakpoints; one sample screen in both themes at 390, 768 and 1280 px, built the default way ([`build-ui`](../../.claude/skills/build-ui/SKILL.md)) unless the owner or the client asked for something else |
 | Repo output | `DESIGN.md` at the repo root (from [`design-template.md`](design-template.md)), tokens in the app's CSS |
 | Gate | The owner approves the sample screen; **client** approves the look |
 

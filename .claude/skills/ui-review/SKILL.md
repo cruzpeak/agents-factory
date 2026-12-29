@@ -11,10 +11,10 @@ Run by the reviewing Designer, a Grok bot that reads this file as its instructio
 
 ## What to check
 
-Read `DESIGN.md` and the card's acceptance criteria. View each page at **390, 768 and 1280 px** in **each theme `DESIGN.md` defines**:
+Read `DESIGN.md`, `.claude/skills/build-ui/SKILL.md` (the default where `DESIGN.md` says nothing) and the card's acceptance criteria. View each page at **390, 768 and 1280 px** in **each theme `DESIGN.md` defines**:
 
 - **System**: colours, type, spacing and radii match `DESIGN.md`; nothing outside its tokens.
-- **Layout**: no sideways scroll; nothing cut off or overlapping; long text wraps.
+- **Layout**: no sideways scroll, also at 320 px; when the layout changed, look at 640 and 1024 px too; nothing cut off or overlapping; long text wraps.
 - **States**: empty, loading, error, disabled, focus, as the change has them.
 - **Use**: touch targets at least 44 by 44 px; visible keyboard focus; colour is never the only signal; text readable in each theme.
 - **Guidelines**: Vercel's [Web Interface Guidelines](https://vercel.com/design/guidelines).

@@ -20,7 +20,7 @@ Run by the Designer agent in phase 4. **Goal:** the cheapest clickable thing tha
 ## Four passes, in order
 
 1. **Frame the job** in two lines: who uses this screen, on what device, what they must get done. Every element serves that.
-2. **Choose the composition.** Name the obvious layout and reject it unless the content earns it. Mobile first, at 390 px.
+2. **Choose the composition.** Name the obvious layout and reject it unless the content earns it. Mobile first, at 390 px, with the layout rules of `.claude/skills/build-ui/SKILL.md`.
 3. **Apply the system.** Only `DESIGN.md`'s tokens (`pnpm check:raw-colours`), type scale, radii and voice.
 4. **Inspect and revise** at 390, 768 and 1280 px in each theme `DESIGN.md` defines, with `/web-interface-guidelines`. Fix the biggest defect and repeat, at most 3 passes.
 

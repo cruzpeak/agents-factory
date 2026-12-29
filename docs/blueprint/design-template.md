@@ -26,6 +26,7 @@ colors:
     success: "#______"
     warn: "#______"
 typography:
+  display: "<font stack for headlines, or the same as sans>"
   sans: "<font stack>"
   mono: "<font stack>"
   scale: { page-title: 1.5rem, section: 1.125rem, body: 0.9375rem, meta: 0.75rem }
@@ -35,7 +36,7 @@ rounded: { control: 7px, surface: 12px, pill: 9999px }
 
 # DESIGN.md
 
-The design system for <Product>. This file wins over the code: when they differ, the code gets a card. Written in the [DESIGN.md format](https://github.com/google-labs-code/design.md): tokens above are the values, the prose below says how to use them. Filled from the brand intake ([`docs/blueprint/brand-to-design.md`](docs/blueprint/brand-to-design.md)).
+The design system for <Product>. This file wins over the code: when they differ, the code gets a card. Written in the [DESIGN.md format](https://github.com/google-labs-code/design.md): tokens above are the values, the prose below says how to use them. Filled from the brand intake ([`docs/blueprint/brand-to-design.md`](docs/blueprint/brand-to-design.md)). How screens are built comes from the [`build-ui`](.claude/skills/build-ui/SKILL.md) skill, and this file wins where they differ.
 
 ## Overview
 
@@ -55,7 +56,16 @@ The design system for <Product>. This file wins over the code: when they differ,
 
 ## Layout
 
-<Breakpoints, page widths, grid, checked at 390, 768 and 1280 px, no sideways scroll.>
+Mobile first: styles with no media query are the phone layout, designed at 390 px. One centred column up to 1120 px, with 16 px side gutters and the device's safe areas. No sideways scroll from 320 px up. Checked at 390, 768 and 1280 px.
+
+| Breakpoint | From | What changes |
+| --- | --- | --- |
+| `sm` | 640 px | <what changes, or "nothing"> |
+| `md` | 768 px | <what changes, or "nothing"> |
+| `lg` | 1024 px | <what changes, or "nothing"> |
+| `xl` | 1280 px | <what changes, or "nothing"> |
+
+<Section spacing, the gap scale, and what the owner or client asked to do differently from the defaults above.>
 
 ## Elevation & Depth
 
