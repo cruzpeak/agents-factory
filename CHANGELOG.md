@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-29 Phase handoffs live on card #1 for now
+
+- **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.
+- **Why:** the only mention was one sentence at the end of `handoffs.md`, and it pointed to a roadmap item's first card, which the board does not have yet.
+- **Copy:** `docs/blueprint/handoffs.md`. In a product already running, post its latest phase handoff on card `#1`.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-22 Drafts and titles follow the product
 
 - **What changes:** the shared rules no longer force draft pull requests or Conventional Commits titles. A pull request is a draft when the product says so, and its title follows the product's convention, Conventional Commits when it names none.

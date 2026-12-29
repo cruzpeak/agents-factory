@@ -153,8 +153,9 @@ The first milestone answers the riskiest open question from the brief, as cheapl
 2. Each card has what the board's Definition of Ready asks: the problem, the acceptance criteria, and for screens, the `DESIGN.md` sections it uses.
 3. Bring the owner one Decision: this milestone, or a change.
 4. Put the cards on the board in Backlog. Until agents-board has its agent interface (milestone 4), agents cannot write to the board, so the owner creates the cards from `milestone-1.md`; after that, the Product agent does.
+5. Copy the phase handoffs written so far (Frame, and any other gate already reached) to card `#1`, oldest first. That card holds every phase handoff until the board has a better place ([`handoffs.md`](blueprint/handoffs.md#where-a-phase-handoff-lives-for-now)).
 
-**Done when:** the owner has approved the milestone and its cards are on the board.
+**Done when:** the owner has approved the milestone, its cards are on the board, and card `#1` has the phase handoffs written so far.
 
 ## 7. Working agreement
 
