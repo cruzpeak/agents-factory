@@ -65,7 +65,7 @@ Claude Code skills live in the product repo (`.claude/skills/<name>/SKILL.md`), 
 | GitHub | The repo as source of truth, pull requests, review verdicts, CI |
 | Claude Code cloud sessions | Developer, Designer and consult runs |
 | Grok bots | Product, QA, Tech Lead, design review in a scripted browser, process retro |
-| Vercel preview deployments | Prototypes and staging |
+| Vercel preview deployments | Prototypes, design review, and QA before the merge in a product with no staging site ([when QA runs](handoffs.md#when-qa-runs)) |
 | Playwright | Screenshots and browser tests |
 | Claude Code `/eval-builder` (public beta) | Testing `REVIEW.md` rules on past bugs before merging them; see [`feedback-loop.md`](feedback-loop.md#when-a-bug-gets-past-review) |
 | Product analytics (per product: PostHog on its free plan as the standard, Vercel Analytics as the fallback; decided 2026-12-10) | The outcome metric |
