@@ -34,6 +34,18 @@ Limits, so improving does not become the work: one open process change per role 
 
 This needs no board and no milestone: the steps travel to every product with `scripts/sync-agents.mjs`.
 
+### Grok Bot's side: open
+
+Grok bots play Product, Tech Lead, QA, the design review and the Process coach, so their rows above and the steps here are a proposal until Grok Bot answers. The owner brings its answer, and this section is replaced by what they agree.
+
+| Question | Proposed here | Grok Bot's answer |
+| --- | --- | --- |
+| Which processes does it own? | The rows above for the roles it plays | [open] |
+| Which numbers can it measure itself, and from where? | By hand, from pull requests and cards | [open] |
+| How does it record a lesson while it works, for example in a review with no pull request of its own? | In its handoff or verdict; the next agent with a pull request adds the row | [open] |
+| When does it read the lessons, and what wakes it to check a change that is due? | At the start of each task; it checks when its own work reaches the 5 cards | [open] |
+| What can it not do? | Never merges; its private memory is not the record | [open] |
+
 ## The pieces of the milestone loop
 
 Each milestone runs the same pieces.
