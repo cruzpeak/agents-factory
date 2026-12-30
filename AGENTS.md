@@ -6,7 +6,7 @@ The framework a new product starts from: process documents, templates, agent ski
 
 - `pnpm checks`: all process checks. Single ones: `pnpm check:design`, `check:raw-colours`, `check:personal-data`, `check:opportunities`, `check:factory-rules`.
 - `pnpm test:checks`: tests of the checks and of the governance gate.
-- `pnpm sync-agents <product-dir> [--check]`: copy the shared rules and the governance kit into a product, or check its copy. `--only rules` or `--only governance` does one part ([`plugin/README.md`](plugin/README.md), [`governance/README.md`](governance/README.md)).
+- `pnpm sync-agents <product-dir> [--check]`: copy the shared rules, the `evidence` skill and the governance kit into a product, or check its copy. `--only rules` or `--only governance` does one part ([`plugin/README.md`](plugin/README.md), [`governance/README.md`](governance/README.md)).
 
 Run the first two before a pull request that touches `scripts/checks/`, `scripts/sync-agents.mjs`, a template the checks read, a skill, `plugin/` or `governance/`.
 

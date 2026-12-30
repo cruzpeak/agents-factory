@@ -7,20 +7,25 @@
 // What it writes for the shared rules (plugin/README.md, "The sync script"):
 // 1. plugin/AGENTS.md into the product's AGENTS.md, between the factory markers;
 // 2. plugin/playbooks/ and plugin/templates/ into .agents/factory/;
-// 3. the `Factory: up to <date> <title>` line, when AGENTS.md has one;
-// 4. .agents/factory/manifest.json, the hashes the factory-rules check verifies.
+// 3. the shared skills (SHARED_SKILLS) into .agents/skills/, with a link to each from .claude/skills/,
+//    and from .cursor/skills/ when the product has that folder;
+// 4. the `Factory: up to <date> <title>` line, when AGENTS.md has one;
+// 5. .agents/factory/manifest.json, the hashes the factory-rules check verifies.
 // For the governance kit (governance/README.md): the kit into .agents/factory/governance/ with its own
 // manifest, its workflow into .github/workflows/, and .github/governance.json only when the product has
 // none, because those settings belong to the product.
 // Claude Code, Grok Build (CLI, desktop app and cloud agents) and the Grok bots all read AGENTS.md,
 // so no tool needs a file of its own.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BEGIN, COPY_DIR, END, MANIFEST, sha256 } from './checks/factory-rules.mjs'
 
 const FACTORY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE = 'https://github.com/cruzpeak/agents-factory'
+
+/** The skills every product gets. The other skills here are copied once, when a product starts from the template. */
+export const SHARED_SKILLS = ['evidence']
 
 const readText = (file) => readFileSync(file, 'utf8')
 
@@ -37,6 +42,7 @@ export function renderBlock(sharedRules) {
     .trim()
     .replace(/^(#{1,5}) /gm, '#$1 ')
     .replace(/\]\((playbooks|templates)\//g, `](${COPY_DIR}/$1/`)
+    .replace(/\]\(\.\.\/\.agents\/skills\//g, '](.agents/skills/')
   return `\n<!-- Copied from agents-factory (plugin/AGENTS.md) by scripts/sync-agents.mjs. Do not edit inside these markers. -->\n\n${body}\n\n`
 }
 
@@ -68,20 +74,42 @@ export function plan(factoryRoot, productRoot) {
   const change = latestChange(factoryRoot)
   const block = renderBlock(readText(path.join(factoryRoot, 'plugin', 'AGENTS.md')))
   const files = {}
-  for (const sub of ['playbooks', 'templates']) {
-    for (const f of filesIn(path.join(factoryRoot, 'plugin', sub))) {
-      const text = readText(path.join(factoryRoot, 'plugin', sub, f))
-      const note = `<!-- Copied from agents-factory (plugin/${sub}/${f}) by scripts/sync-agents.mjs. Do not edit here. -->\n`
-      // Keep YAML front matter first in templates, so the copy still works as a template.
-      const content = text.startsWith('---\n') ? text.replace(/^(---\n[\s\S]*?\n---\n)/, `$1${note}`) : note + text
-      const target = `${COPY_DIR}/${sub}/${f}`
-      out[target] = content
-      files[target] = sha256(content)
-    }
+  const copy = (source, target) => {
+    const text = readText(path.join(factoryRoot, source))
+    const note = `<!-- Copied from agents-factory (${source}) by scripts/sync-agents.mjs. Do not edit here. -->\n`
+    // Keep YAML front matter first, so the copy still works as a template or a skill.
+    const content = text.startsWith('---\n') ? text.replace(/^(---\n[\s\S]*?\n---\n)/, `$1${note}`) : note + text
+    out[target] = content
+    files[target] = sha256(content)
   }
+  for (const sub of ['playbooks', 'templates']) {
+    for (const f of filesIn(path.join(factoryRoot, 'plugin', sub))) copy(`plugin/${sub}/${f}`, `${COPY_DIR}/${sub}/${f}`)
+  }
+  for (const skill of SHARED_SKILLS) copy(`.agents/skills/${skill}/SKILL.md`, `.agents/skills/${skill}/SKILL.md`)
   const agentsPath = path.join(productRoot, 'AGENTS.md')
   if (existsSync(agentsPath)) out['AGENTS.md'] = withFactoryLine(withBlock(readText(agentsPath), block), change)
   out[MANIFEST] = `${JSON.stringify({ source: SOURCE, change, block: sha256(block), files }, null, 2)}\n`
+  return out
+}
+
+function isLink(abs) {
+  return lstatSync(abs, { throwIfNoEntry: false })?.isSymbolicLink() ?? false
+}
+
+/**
+ * The links the product still lacks, path -> target. Claude Code only finds skills in .claude/skills/.
+ * A product whose whole skills folder is a link needs none, and anything already at the path is left alone.
+ */
+export function missingLinks(productRoot) {
+  const out = {}
+  for (const dir of ['.claude/skills', '.cursor/skills']) {
+    const abs = path.join(productRoot, dir)
+    if (isLink(abs) || (dir === '.cursor/skills' && !existsSync(abs))) continue
+    for (const skill of SHARED_SKILLS) {
+      const link = path.join(abs, skill)
+      if (!isLink(link) && !existsSync(link)) out[`${dir}/${skill}`] = `../../.agents/skills/${skill}`
+    }
+  }
   return out
 }
 
@@ -142,7 +170,8 @@ if (isMain) {
     ...(only === 'governance' ? {} : plan(FACTORY, root)),
     ...(only === 'rules' ? {} : planGovernance(FACTORY, root)),
   }
-  const changed = differences(root, planned)
+  const links = only === 'governance' ? {} : missingLinks(root)
+  const changed = [...differences(root, planned), ...Object.keys(links)]
   if (checkOnly) {
     if (changed.length === 0) console.log('✓ The copy in this product matches agents-factory.')
     else console.log(`✗ Behind agents-factory, or edited by hand: ${changed.join(', ')}. Run the sync without --check.`)
@@ -150,7 +179,8 @@ if (isMain) {
   }
   for (const file of changed) {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
-    writeFileSync(path.join(root, file), planned[file])
+    if (links[file]) symlinkSync(links[file], path.join(root, file))
+    else writeFileSync(path.join(root, file), planned[file])
   }
   console.log(changed.length ? `Updated: ${changed.join(', ')}` : 'Already up to date.')
   if (planned['AGENTS.md'] && !/Factory: up to /.test(planned['AGENTS.md'])) console.log('Note: AGENTS.md has no "Factory: up to" line; add one (docs/blueprint/agents-template.md).')
