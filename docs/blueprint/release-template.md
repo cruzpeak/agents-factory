@@ -12,11 +12,11 @@ Delete this comment when filling it in. -->
 
 ## Environments
 
-<Preview, staging (PRE) and production, their URLs, and how a change moves from one to the next.>
+<Preview, staging (PRE) if the product has one, and production: their URLs, how a change moves from one to the next, and which one QA checks.>
 
 ## Before release
 
-- [ ] QA verdict on staging with evidence
+- [ ] QA pass with evidence, on staging, or on each pull request's preview when there is no staging
 - [ ] Outcome events firing (see [outcomes](../product/outcomes.md))
 - [ ] <product-specific check>
 

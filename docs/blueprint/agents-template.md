@@ -20,6 +20,7 @@ It holds only what is true about this product. The rules every agent follows eve
 ## Workflow
 
 - Pull requests go into `<main, or the product's branch flow>`. <Merge method, and anything else the product does differently.>
+- QA checks <"the staging site, after the merge", or "the pull request's preview, before the merge" when the product has no staging site> ([when QA runs](docs/blueprint/handoffs.md#when-qa-runs)).
 - The "Writes" table of your charter in `docs/roles/` says which documents are yours and when. A handoff names them under Changed, or says "no documents".
 
 ## Definition of Ready
@@ -30,7 +31,7 @@ A card moves to Ready when it has: the problem and the user it serves, acceptanc
 
 An agent's part is done when the pull request is ready for review, checks are green, documents are updated and the handoff is written. The owner merges.
 
-The card is Done when it is merged, with a QA verdict on staging with evidence, outcome events firing when the card has them, and its entry in the milestone's journal.
+The card is Done when it is merged, with a QA pass and its evidence from the environment named under Workflow, outcome events firing when the card has them, and its entry in the milestone's journal.
 
 ## Reviewing
 

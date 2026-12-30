@@ -65,6 +65,7 @@ Answers and notes stay outside git. The Product agent writes a summary without p
 4. **The Product agent prepares the repository,** in one pull request:
    - removes the files that belong to the framework only (the "Copied into a new product?" column of agents-factory's `README.md`): `docs/blueprint/questionnaire-past-clients.md`, `docs/governance-plan.md`, `plugin/`, `governance/` and `.claude-plugin/`;
    - rewrites `README.md`, writes `AGENTS.md` from [`agents-template.md`](blueprint/agents-template.md) and `REVIEW.md` from [`review-template.md`](blueprint/review-template.md);
+   - states in `AGENTS.md` whether the product has a staging site or previews only, which decides if QA comes after or before the merge ([when QA runs](blueprint/handoffs.md#when-qa-runs));
    - adds the shared agent rules and the governance kit with `node scripts/sync-agents.mjs <product-dir>`, run from agents-factory ([`plugin/README.md`](../plugin/README.md)), then lists the product's own risky paths in `.github/governance.json` ([`governance/README.md`](../governance/README.md));
    - creates `docs/INDEX.md` from [`index-template.md`](blueprint/index-template.md) and the folders of the [documentation map](blueprint/documentation.md) that the product needs now;
    - moves the brief from step 1 into the repository.
@@ -91,7 +92,7 @@ Answers and notes stay outside git. The Product agent writes a summary without p
 | Designer | Claude Code builds (Design run); a Grok bot reviews in the browser | Every product has a look and screens |
 | Developer | Claude Code (Develop run) | Builds with tests first |
 | Tech Lead | A reviewer agent, never the one who wrote the code | Independent review of approach and code |
-| QA | A Grok bot | Checks each merge on the preview or staging site, with evidence |
+| QA | A Grok bot | Checks each card with evidence: on staging after the merge, or on the pull request's preview before it when there is no staging ([when QA runs](blueprint/handoffs.md#when-qa-runs)) |
 | Approver | The owner | Approvals at the gates, Decisions, merges |
 
 There is no Supervisor: the board does the relaying. Roles such as DBA, Security, Monitoring or Release watcher are added only when the brief gives a reason (a database with real users' data, payments, a live product with traffic), and the proposal names that reason.
@@ -154,8 +155,9 @@ The first milestone answers the riskiest open question from the brief, as cheapl
 2. Each card has what the board's Definition of Ready asks: the problem, the acceptance criteria, and for screens, the `DESIGN.md` sections it uses.
 3. Bring the owner one Decision: this milestone, or a change.
 4. Put the cards on the board in Backlog. Until agents-board has its agent interface (milestone 4), agents cannot write to the board, so the owner creates the cards from `milestone-1.md`; after that, the Product agent does.
+5. Copy the phase handoffs written so far (Frame, and any other gate already reached) to card `#1`, oldest first. That card holds every phase handoff until the board has a better place ([`handoffs.md`](blueprint/handoffs.md#where-a-phase-handoff-lives-for-now)).
 
-**Done when:** the owner has approved the milestone and its cards are on the board.
+**Done when:** the owner has approved the milestone, its cards are on the board, and card `#1` has the phase handoffs written so far.
 
 ## 7. Working agreement
 
