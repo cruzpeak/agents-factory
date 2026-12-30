@@ -39,9 +39,20 @@ The documents this role keeps current, and the moment it updates each, copied fr
 - The steps of the [blueprint](README.md) this role runs, and in which phases.
 - The skills it uses, when they exist (see [`loops-and-tools.md`](loops-and-tools.md)).
 
+## Improves
+
+This role owns the process above: its charter, its skills and its documents. It proposes changes to them; the owner approves by merging. Defaults per role are in [`feedback-loop.md`](feedback-loop.md#each-role-owns-its-process).
+
+| Number to improve | Guard that must not get worse | How it is counted |
+| --- | --- | --- |
+| <for example median "changes needed" rounds per pull request> | <share of cards that fail QA> | <by hand, from the review verdicts on its pull requests> |
+
+- Before starting: reads `docs/lessons.md`. When finishing: adds what it learned there.
+- The second time a lesson about its process shows up: opens one small change with the `improve-process` playbook, and checks it when it is due.
+
 ## Never does
 
-- What is outside the role, even when it could. Every role: never merges, never pushes to `main`, never puts personal data in the repository. Add the role's own limits (for example, a reviewer never reviews its own code).
+- What is outside the role, even when it could. Every role: never merges, never pushes to `main`, never puts personal data in the repository, never loosens a check on its own work. Add the role's own limits (for example, a reviewer never reviews its own code).
 
 ## Receives and hands off
 

@@ -34,9 +34,17 @@ Source: <counted by hand | from the board report>
 | Review rounds per pull request (median) | | | |
 | Friction notes (share of agent handoffs) | | | |
 
-## Last retro's changes
+## Role numbers
 
-<!-- One row per change merged since the last retro. "None" for the first retro. -->
+<!-- Each role's number and guard, from its charter. Leave out a role with nothing to count. -->
+
+| Role | Number to improve: last → now | Guard: last → now | Counted over |
+| --- | --- | --- | --- |
+| | | | |
+
+## Changes being checked
+
+<!-- One row per process change merged since the last retro, from a retro or from a role (docs/lessons.md, "Being checked"). "None" for the first retro if there are none. -->
 
 | Change (pull request) | Number it should move | Before → now | Verdict |
 | --- | --- | --- | --- |

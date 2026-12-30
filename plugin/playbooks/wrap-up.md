@@ -9,10 +9,13 @@
 | A product decision | `docs/product/decisions.md`, by pull request: [`record-decision`](record-decision.md) |
 | Something that broke for users | `docs/tech/incidents.md`, by pull request: [`log-incident`](log-incident.md) |
 | Another fact about one product | The document `docs/INDEX.md` points to, by pull request |
-| How agents or the process work | agents-factory: a friction note in your handoff, or a pull request there |
+| Something about how you worked that the next agent should do differently | `docs/lessons.md`, in the pull request of your work: one row, from [`lessons.md`](../templates/lessons.md) if the file is missing |
 | About the owner, or several products | The owner's private notes repository, `_inbox/`: [`capture-note`](capture-note.md) |
 | Only useful for this task | Nowhere |
 
-2. If a card reached Done and the product has milestones, add its entry to `docs/milestones/milestone-<n>-journal.md`.
-3. Check the documents your work touched are in the pull request.
-4. In the last reply or handoff, say what you saved, where, and what you did not verify.
+No pull request of your own? Put the lesson in your handoff or last reply. Do not open one only for a lesson.
+
+2. If the lesson is already in `docs/lessons.md`, add your evidence to its row and the date, not a new row. That is its second time: open [`improve-process`](improve-process.md). If your work completes the "Check after" of a change your role owns, that playbook's last step is yours too.
+3. If a card reached Done and the product has milestones, add its entry to `docs/milestones/milestone-<n>-journal.md`.
+4. Check the documents your work touched are in the pull request.
+5. In the last reply or handoff, say what you saved, where, and what you did not verify.

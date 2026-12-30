@@ -36,7 +36,7 @@ The templates in this folder are what agents-factory copies into each product re
 | [`index-template.md`](index-template.md), [`agents-template.md`](agents-template.md), [`decisions-template.md`](decisions-template.md), [`milestone-template.md`](milestone-template.md), [`journal-template.md`](journal-template.md), [`architecture-template.md`](architecture-template.md), [`release-template.md`](release-template.md), [`adr-template.md`](adr-template.md) | `docs/INDEX.md`, `AGENTS.md`, `docs/product/decisions.md`, `docs/milestones/milestone-<n>.md`, `docs/milestones/milestone-<n>-journal.md`, `docs/tech/architecture.md`, `docs/tech/release.md`, `docs/tech/adr/` (see [`documentation.md`](documentation.md)) |
 | [`handoffs.md`](handoffs.md) | The handoff between every phase and every participant |
 | [`loops-and-tools.md`](loops-and-tools.md) | The loops that keep the process running, and the skills, checks and tools each needs |
-| [`feedback-loop.md`](feedback-loop.md) | How the team learns from each milestone: flow numbers, friction notes, the retro, change proposals and how they are checked |
+| [`feedback-loop.md`](feedback-loop.md) | How the team learns while it works and from each milestone: numbers per role, lessons, flow numbers, friction notes, the retro, change proposals and how they are checked |
 | [`retro-playbook.md`](retro-playbook.md) | Grok Bot's steps for the retro |
 | [`retro-template.md`](retro-template.md) | `docs/milestones/milestone-<n>-retro.md`, one per milestone |
 | `.agents/skills/`, `.claude/skills/`, `scripts/checks/` and `.github/workflows/` at this repository's root | The same paths: the agent skills and the CI checks, which skip themselves until the product has the files they read |
@@ -190,6 +190,7 @@ From Grok Bot's description of itself (2026-12-08) and the spec:
 
 - **Shared facts live in the repo and on the board.** Each bot keeps its own memory between runs, but no bot can read another's. A decision or rule that only one bot remembers does not exist for the others; it goes in a repo file or on the card.
 - **The board is the shared task list.** A bot cannot put a task into another bot's own list. It files a handoff or a question on the board, which wakes the receiver; the receiver then tracks the work itself. "Waiting on" on the card shows who has it.
+- **Each role owns its process.** It has a number to improve, reads and writes `docs/lessons.md`, and proposes a fix when a problem repeats; the owner approves by merging ([`feedback-loop.md`](feedback-loop.md#each-role-owns-its-process)).
 - **What wakes an agent:** a handoff, question or tag on the board (a webhook for Grok bots, a fired run for Claude Code), a schedule (digest, retro), or a GitHub event. No polling on a timer: every check costs a run.
 - **Reviews are comments.** Grok bots and Claude Code comment on pull requests as the bot account; only the owner merges.
 
