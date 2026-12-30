@@ -19,7 +19,7 @@ If the product has no milestone plan, take the period the owner names, or the la
 - **Each number says its source**: "counted by hand", with what was counted, or "from the board report". Never estimate one.
 - **Each problem has two pieces of evidence**, or one that cost a day, broke production or reached the client. Links, not memory.
 - **At most three proposals**, counting process changes that roles already have open. Fewer is fine; "not enough evidence" is a valid retro.
-- **Each proposal is its own pull request** with Problem, Change, Number it should move and Rollback. A proposal without a number is not opened.
+- **Each proposal is its own pull request** with Problem, Change, Sources, Number it should move and Rollback. A proposal without a number is not opened.
 - **No role grades itself alone.** If you play another role in this product, say so, and link the evidence for that role's numbers.
 - No personal data: roles and labels only. Never merge.
 

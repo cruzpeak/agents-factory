@@ -18,4 +18,9 @@ No pull request of your own? Put the lesson in your handoff or last reply. Do no
 2. If the lesson is already in `docs/lessons.md`, add your evidence to its row and the date, not a new row. That is its second time: open [`improve-process`](improve-process.md). If your work completes the "Check after" of a change your role owns, that playbook's last step is yours too.
 3. If a card reached Done and the product has milestones, add its entry to `docs/milestones/milestone-<n>-journal.md`.
 4. Check the documents your work touched are in the pull request.
-5. In the last reply or handoff, say what you saved, where, and what you did not verify.
+5. In the last reply or handoff, say what you saved, where, and what you did not verify. End your handoff with these two lines, or your pull request's description when there is no board; "nothing" is an answer:
+
+```markdown
+Slowed by: <what cost time, or "nothing">
+Missing from the handoff I got: <what you had to find or ask for, or "nothing">
+```

@@ -191,7 +191,7 @@ From Grok Bot's description of itself (2026-12-08) and the spec:
 - **Shared facts live in the repo and on the board.** Each bot keeps its own memory between runs, but no bot can read another's. A decision or rule that only one bot remembers does not exist for the others; it goes in a repo file or on the card.
 - **The board is the shared task list.** A bot cannot put a task into another bot's own list. It files a handoff or a question on the board, which wakes the receiver; the receiver then tracks the work itself. "Waiting on" on the card shows who has it.
 - **Each role owns its process.** It has a number to improve, reads and writes `docs/lessons.md`, and proposes a fix when a problem repeats; the owner approves by merging ([`feedback-loop.md`](feedback-loop.md#each-role-owns-its-process)).
-- **What wakes an agent:** a handoff, question or tag on the board (a webhook for Grok bots, a fired run for Claude Code), a schedule (digest, retro), or a GitHub event. No polling on a timer: every check costs a run.
+- **What wakes an agent:** a handoff, question or tag on the board (a webhook for Grok bots, a fired run for Claude Code), a schedule (digest, retro), or, for Claude Code, a GitHub event. No polling on a timer: every check costs a run.
 - **Reviews are comments.** Grok bots and Claude Code comment on pull requests as the bot account; only the owner merges.
 
 ## Where everything lives in a product's repo

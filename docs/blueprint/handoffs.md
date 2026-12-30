@@ -27,7 +27,7 @@ Slowed by: <what cost time in this stage, or "nothing">
 Missing from the handoff I got: <what I had to find or ask for, or "nothing">
 ```
 
-- **Where:** at the end of the handoff's summary, until agents-board has a field for them. The board's summary is Markdown and takes 2,000 characters, so two lines fit. The fixed starts (`Slowed by:`, `Missing from the handoff I got:`) let the retro find them by search.
+- **Where:** at the end of the handoff's summary, until agents-board has a field for them. Work with no card carries them at the end of the pull request's description. The board's summary is Markdown and takes 2,000 characters, so two lines fit. The fixed starts (`Slowed by:`, `Missing from the handoff I got:`) let the retro find them by search.
 - **Never empty:** "nothing" is an answer, as for "not verified". A missing friction note is itself counted in the retro.
 - **Specific, not polite:** "QA plan had no test account; asked Product, waited 5 hours" helps; "all good, thanks" does not. Name the thing, not the person.
 - **Short:** one line each. A longer story belongs in a message on the card.

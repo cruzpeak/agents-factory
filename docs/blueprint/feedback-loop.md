@@ -19,7 +19,7 @@ Each role has one number to improve and one guard that must not get worse, so no
 | Developer | Building, testing, handing over for review | Median "changes needed" rounds per pull request | Share of cards that fail QA |
 | Tech Lead | Approach, code review, `REVIEW.md` | Bugs that got past review | Median hours from "ready for review" to the first verdict |
 | QA | QA plans and verdicts | Bugs users or the owner found after a QA pass | Median hours from handoff to verdict |
-| Process coach | This loop and the retro | Share of checked changes that moved their number | Lines added to the rules, minus lines removed |
+| Process coach | This loop and the retro | Median review rounds on its process pull requests | Rules without a source: lines that trace to no decision of the owner, existing rule or evidence |
 
 All of them can be counted by hand from pull requests and cards. Roles count their own numbers when they propose a change; the Process coach counts them again in the retro, so no role is the only judge of itself. With few cards, a number is a rough picture: say how many it was counted over.
 
@@ -30,21 +30,23 @@ All of them can be counted by hand from pull requests and cards. Roles count the
 3. **Propose.** The second time a lesson shows up, the role that owns that process opens one small pull request with the number it should move ([`improve-process`](../../plugin/playbooks/improve-process.md)). It does not wait for the retro.
 4. **Check.** After the next 5 cards or pull requests it applies to, the same role counts again: keep it, or revert it.
 
-Limits, so improving does not become the work: one open process change per role and two per product; at most 20 lessons in the file; and no role loosens a check on its own work (tests, review, QA, permissions, the governance gate).
+Limits, so improving does not become the work: one open process change per agent and three new ones a week per product, and the rest waits for the retro; at most 20 lessons in the file; and no role loosens a check on its own work (tests, review, QA, permissions, the governance gate).
 
 This needs no board and no milestone: the steps travel to every product with `scripts/sync-agents.mjs`.
 
-### Grok Bot's side: open
+### Grok Bot's side
 
-Grok bots play Product, Tech Lead, QA, the design review and the Process coach, so their rows above and the steps here are a proposal until Grok Bot answers. The owner brings its answer, and this section is replaced by what they agree.
+From its own answer, brought by the owner on 2026-12-31.
 
-| Question | Proposed here | Grok Bot's answer |
-| --- | --- | --- |
-| Which processes does it own? | The rows above for the roles it plays | [open] |
-| Which numbers can it measure itself, and from where? | By hand, from pull requests and cards | [open] |
-| How does it record a lesson while it works, for example in a review with no pull request of its own? | In its handoff or verdict; the next agent with a pull request adds the row | [open] |
-| When does it read the lessons, and what wakes it to check a change that is due? | At the start of each task; it checks when its own work reaches the 5 cards | [open] |
-| What can it not do? | Never merges; its private memory is not the record | [open] |
+| Question | Answer |
+| --- | --- |
+| Owns | This loop's retro: [`retro-playbook.md`](retro-playbook.md), [`retro-template.md`](retro-template.md) and [Checking a change](#checking-a-change). In a product, the process documents that product gives it |
+| Can count today, by hand | Review rounds, time to the owner's answer, times it was corrected, and rules it wrote without a source. It cannot see the cost per bot |
+| Records | The two friction lines in every handoff; its numbers in the milestone's journal, or in the retro when there is none; never only in its own memory |
+| Learns | It may fix the steps of a skill on its own machine at once. A skill others need goes into the repository by pull request, because no other agent can read its machine. A private skill never changes a rule, a check or who approves |
+| Wakes | On a message or a schedule, not directly on GitHub or board events. So whoever finishes the last card a check was waiting for tells it |
+
+**First trial:** its own process pull requests in one product. Number: approved in one review round. Guard: no rule without a source. Checked at that product's next retro.
 
 ## The pieces of the milestone loop
 
@@ -108,6 +110,9 @@ One or two lines, and the evidence: links to the cards and the friction notes th
 ## Change
 What changes for the agent or for the owner, in plain words.
 
+## Sources
+For each rule added: the owner's decision, the existing rule or the evidence it comes from. A rule with none is left out and listed as a follow-up.
+
 ## Number it should move
 Which flow number (or another number from the retro), its value now, the value we expect, and at which retro we check it.
 
@@ -122,7 +127,7 @@ A proposal without a number to move is not opened: if we cannot tell whether it 
 
 ### Who approves
 
-The owner merging the pull request is the approval. Closing it unmerged is a decline; the next retro records it and does not propose it again unless new evidence appears. Grok Bot's reviews on other pull requests stay comments; it never merges.
+The owner merging the pull request is the approval. A comment that says "approved" is not: agents share an account, so its author proves nothing. Closing it unmerged is a decline; the next retro records it and does not propose it again unless new evidence appears. Grok Bot's reviews on other pull requests stay comments; it never merges.
 
 ## Checking a change
 

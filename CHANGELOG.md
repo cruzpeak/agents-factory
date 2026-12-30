@@ -18,9 +18,9 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 
 ## 2026-12-30 Agents own and improve their process
 
-- **What changes:** agents learn while they work, not only at the end of a milestone. Each product keeps `docs/lessons.md`: every agent reads it before starting and adds what it learned in the pull request of its work. The second time a lesson shows up, the role that owns that process opens one small change with the number it should move, and checks it after 5 cards. Each role has a number to improve and a guard. The `retro` skill is built. The owner still approves every change by merging.
+- **What changes:** agents learn while they work, not only at the end of a milestone. Each product keeps `docs/lessons.md`: every agent reads it before starting and adds what it learned in the pull request of its work. The second time a lesson shows up, the role that owns that process opens one small change with the number it should move, and checks it after 5 cards. Pull requests end with the two friction lines, and a process change names the source of each rule it adds. Each role has a number to improve and a guard. The `retro` skill is built. The owner still approves every change by merging.
 - **Why:** the loop only ran at the end of a milestone, only the Process coach proposed changes, and no product repository holds a retro yet, so nothing was learned in between.
-- **Copy:** run `node scripts/sync-agents.mjs <product-dir>` for the rule, the playbooks and the lessons template. A product with the blueprint also copies `docs/blueprint/` and `.claude/skills/retro/`, and adds the "Improves" section to its charters.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>` for the rule, the playbooks and the lessons template. A product with the blueprint also copies `docs/blueprint/` and `.claude/skills/retro/`, and adds the "Improves" section to its charters. Add the "Friction" section of `.github/pull_request_template.md` to the product's own template.
 - **Pick up:** Recommended.
 - **Pull request:** the pull request that added this entry.
 
