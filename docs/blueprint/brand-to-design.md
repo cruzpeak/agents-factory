@@ -26,7 +26,7 @@ The Designer agent maps the intake onto the sections of the template, in this or
 
 1. **Brand position** (one paragraph): who, where, how it should feel. Agents fall back to it when a rule is missing.
 2. **Colours**: the brand colour becomes `accent`; the rest of the palette is built around it by role (surfaces, ink, lines, feedback), in light and dark, each pair checked for contrast (4.5:1 text, 3:1 controls). Brand colours that fail contrast are kept for the logo and large shapes only.
-3. **Type**: the brand's font if it has one and a licence. Otherwise propose at most two families with an open licence, one with character for headlines and one very legible for the rest, and mark them as a proposal until the owner approves the sample screen. One scale, sentence case.
+3. **Type**: the brand's font if it has one and a licence. Otherwise propose up to two options with an open licence, shown on the sample screen, and the owner picks one. An option is one family, or a pair: one with character for headlines and one very legible for the rest. If the owner does not pick, the product uses system fonts, so no work waits on the answer. One scale, sentence case.
 4. **Space, radius, elevation**: a 4 px grid; radius and shadow chosen from the mood (sharp and flat for "precise", rounder for "friendly").
 5. **Voice**: how we write buttons, errors and empty states, from the three words.
 6. **Components and states**: buttons, fields, cards, every state (hover, focus, disabled, error, loading, empty).

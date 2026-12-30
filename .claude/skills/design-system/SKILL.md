@@ -11,7 +11,7 @@ Run by the Designer agent in phase 3. **Goal:** a `DESIGN.md` built from this pr
 
 - Start from what is answered: questions 12 to 17 and 24 in `docs/research/intake-<label>.md`, and `docs/product/users.md`. Add the missing lines to the intake's "Look and feel" section. Do not ask the client again.
 - Ask the owner, through the Product agent, only for what is still missing: three reference products, brand assets, the light and dark choice.
-- Never guess a brand colour or font. When the brand has no font, propose one as `brand-to-design.md` says.
+- Never guess a brand colour or font. When the brand has no font, propose up to two options as `brand-to-design.md` says; with no pick from the owner, use system fonts.
 - Ask in the same message whether anything in the `build-ui` default should differ. No answer means the default.
 
 ## DESIGN.md
