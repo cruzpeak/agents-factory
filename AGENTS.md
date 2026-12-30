@@ -13,6 +13,7 @@ Run the first two before a pull request that touches `scripts/checks/`, `scripts
 ## Rules
 
 - Follow [`plugin/AGENTS.md`](plugin/AGENTS.md), the shared rules' source, here too. Never commit on `main`: one change per branch, draft pull request into `main`. Agents never merge.
+- Before you claim something is verified, done or ready, or review someone else's claim, read [`.agents/skills/evidence/SKILL.md`](.agents/skills/evidence/SKILL.md). Label claims VERIFIED, REPORTED or UNKNOWN; the pull request template has the sections.
 - Titles are Conventional Commits with a lowercase subject (CI checks). Descriptions say in plain words what changes for the person or agent following the process.
 - This repository is the source of truth for the framework: process decisions land here as files, not only in chat.
 - In the same pull request: a change to the method, or to anything products copy, adds an entry at the top of `CHANGELOG.md` (what, why, the pull request); a change to `design-template.md` or `opportunity-template.md` updates its check and tests.

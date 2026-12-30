@@ -26,6 +26,7 @@ Report at most five Nits per review.
 
 ## Always check
 
+- Every claim that something works has the evidence `.agents/skills/evidence/SKILL.md` requires, from the head commit. Missing evidence is Important
 - No names, emails or phone numbers in logs, analytics events or `docs/research/`
 - <Product rules an agent would otherwise get wrong: data access, payments, auth>
 
