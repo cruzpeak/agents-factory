@@ -65,6 +65,7 @@ Answers and notes stay outside git. The Product agent writes a summary without p
 4. **The Product agent prepares the repository,** in one pull request:
    - removes the files that belong to the framework only (the "Copied into a new product?" column of agents-factory's `README.md`): `docs/blueprint/questionnaire-past-clients.md`, `docs/governance-plan.md`, `plugin/`, `governance/` and `.claude-plugin/`;
    - rewrites `README.md`, writes `AGENTS.md` from [`agents-template.md`](blueprint/agents-template.md) and `REVIEW.md` from [`review-template.md`](blueprint/review-template.md);
+   - states in `AGENTS.md` whether the product has a staging site or previews only, which decides if QA comes after or before the merge ([when QA runs](blueprint/handoffs.md#when-qa-runs));
    - adds the shared agent rules and the governance kit with `node scripts/sync-agents.mjs <product-dir>`, run from agents-factory ([`plugin/README.md`](../plugin/README.md)), then lists the product's own risky paths in `.github/governance.json` ([`governance/README.md`](../governance/README.md));
    - creates `docs/INDEX.md` from [`index-template.md`](blueprint/index-template.md) and the folders of the [documentation map](blueprint/documentation.md) that the product needs now;
    - moves the brief from step 1 into the repository.
@@ -91,7 +92,7 @@ Answers and notes stay outside git. The Product agent writes a summary without p
 | Designer | Claude Code builds (Design run); a Grok bot reviews in the browser | Every product has a look and screens |
 | Developer | Claude Code (Develop run) | Builds with tests first |
 | Tech Lead | A reviewer agent, never the one who wrote the code | Independent review of approach and code |
-| QA | A Grok bot | Checks each merge on the preview or staging site, with evidence |
+| QA | A Grok bot | Checks each card with evidence: on staging after the merge, or on the pull request's preview before it when there is no staging ([when QA runs](blueprint/handoffs.md#when-qa-runs)) |
 | Approver | The owner | Approvals at the gates, Decisions, merges |
 
 There is no Supervisor: the board does the relaying. Roles such as DBA, Security, Monitoring or Release watcher are added only when the brief gives a reason (a database with real users' data, payments, a live product with traffic), and the proposal names that reason.

@@ -81,9 +81,24 @@ These follow the board's stages. The design rows are new.
 | Product | The owner (Awaiting approval) | Definition of Ready complete, with the prototype link for UI cards |
 | Developer | Tech Lead and the reviewing Designer, a Grok bot (In review) | Pull request, preview URL, test account if the page needs a login, what to test |
 | Reviewing Designer | The owner and Developer | Verdict comment on the pull request; screenshots at 3 widths in both themes, linked as above |
-| Reviewers | The owner | Verdict lines on the pull request for the current commit |
-| Merge | QA | Staging URL, acceptance criteria, QA plan, the developer's "what to test" |
-| QA | Product | Pass or fail, evidence, what was left untested |
+| Reviewers | The owner, who merges; with previews only, the merge waits for QA's pass (below) | Verdict lines on the pull request for the current commit |
+| Project with staging: the merge into the staging branch | QA | Staging URL, acceptance criteria, QA plan, the developer's "what to test" |
+| Project with previews only: Developer, once the reviews have passed and before the merge | QA | Preview URL and the commit it shows, acceptance criteria, QA plan, "what to test" |
+| QA, after a pass | Product; with previews only, the owner first, who merges and then moves the card to Done | The verdict, the URL and commit checked, evidence, what was left untested |
+| QA, after a fail | Developer (the card goes back to In development) | What failed against which criterion, with evidence |
+
+### When QA runs
+
+**The rule: QA checks every card on the last environment before production.** Whether that is before or after the merge depends on what the merge does:
+
+| The project has | The merge goes to | QA checks | When | Card is Done when |
+| --- | --- | --- | --- | --- |
+| A staging site | Staging | The staging site | After the merge, before the release to production | QA has passed |
+| Previews only (for example the CruzPeak site) | Production | The pull request's preview deployment | After the reviews, before the merge | QA has passed and the owner has merged |
+
+- **Previews only:** a pass counts for one commit, like a review verdict. The branch has the latest `main` in it when QA starts, and a new commit after the pass needs QA again. Otherwise something QA never saw reaches production.
+- **Which case applies** is written in the product's `AGENTS.md` during [onboarding](../onboarding.md#2-project-setup). A product that later gets a staging site changes that line.
+- The board calls the stage "QA on PRE" in both cases. The previews-only case is [agents-board decision 37](https://github.com/cruzpeak/agents-board/blob/main/docs/product/decisions.md).
 
 ## Handoffs with the owner and the client
 
