@@ -4,7 +4,7 @@ A handoff is how work changes hands: between phases, between agents, and between
 
 ## The fields
 
-Every handoff carries the fields agents-board already uses for card stage changes ([agents-board `docs/SPEC.md`](https://github.com/cruzpeak/agents-board/blob/main/docs/SPEC.md) section 5), so one shape covers the whole process:
+Every handoff carries the fields agents-board already uses for card stage changes ([agents-board `specs/SPEC.md`](https://github.com/cruzpeak/agents-board/blob/main/specs/SPEC.md) section 5), so one shape covers the whole process:
 
 | Field | What goes in it |
 | --- | --- |

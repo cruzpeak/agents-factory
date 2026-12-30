@@ -29,7 +29,7 @@ docs/
 specs/               living feature specs and their test table, only for apps with a database
 ```
 
-`docs/blueprint/` and `.claude/skills/` hold the process copied from agents-factory, and `.agents/factory/` holds the shared playbooks that `scripts/sync-agents.mjs` copies there; they are not product documents.
+`docs/blueprint/`, `.agents/skills/` and `.claude/skills/` hold the process copied from agents-factory, and `.agents/factory/` holds the shared playbooks that `scripts/sync-agents.mjs` copies there; they are not product documents.
 
 ## Each document by stage
 
