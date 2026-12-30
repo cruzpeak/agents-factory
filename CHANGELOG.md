@@ -24,6 +24,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pick up:** Recommended.
 - **Pull request:** the pull request that added this entry.
 
+## 2026-12-29 Phase handoffs live on card #1 for now
+
+- **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.
+- **Why:** the only mention was one sentence at the end of `handoffs.md`, and it pointed to a roadmap item's first card, which the board does not have yet.
+- **Copy:** `docs/blueprint/handoffs.md`. In a product already running, post its latest phase handoff on card `#1`.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-29 One rule for when QA runs
 
 - **What changes:** QA checks every card on the last environment before production. A product with a staging site keeps QA after the merge. A product with previews only gets QA on the pull request's preview, after the reviews and before the merge; the owner merges after a pass, and a new commit needs QA again.
