@@ -61,7 +61,7 @@ The templates in this folder are what agents-factory copies into each product re
 | Product designer | Designer pair: Claude Code builds (Design run), a Grok bot reviews in the browser | Users' needs turned into flows, the product's `DESIGN.md`, prototypes, usability tests | Usability |
 | Tech lead | Tech Lead agent | Feasibility, approach, independent code review | Feasibility |
 | Engineers | Developer agent (Claude Code, Develop run) | Building with tests first | Delivery quality |
-| QA | QA agent | QA plan, verdict on staging with evidence | Delivery quality |
+| QA | QA agent | QA plan, verdict with evidence on staging, or on the pull request's preview when there is no staging ([when QA runs](handoffs.md#when-qa-runs)) | Delivery quality |
 | Approver and voice of the user | The owner | Interviews in person, approvals at each gate, merges | All four, as the final judge |
 | Client (when there is one) | The client's contact | Brand, business goals, sign-off at the gates marked "client" | Viability |
 | Process coach | Grok Bot | A retro at the end of each milestone of how the team worked, from the flow numbers and the agents' friction notes ([`feedback-loop.md`](feedback-loop.md)) | The process |
