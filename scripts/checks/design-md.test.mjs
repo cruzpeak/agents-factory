@@ -79,3 +79,10 @@ test('does not take inline code or HTML for a placeholder', () => {
   const text = filled().replace('## Components\n\nWritten for this product.', '## Components\n\nUse `<Button variant="primary">` once per screen.<br />')
   assert.deepEqual(checkText(text), [])
 })
+
+test('refuses a breakpoint row of the template left unfilled, and passes it filled', () => {
+  const layout = /## Layout\n\n([\s\S]*?)\n\n## /.exec(template('design-template.md'))[1]
+  const withLayout = (text) => filled().replace('## Layout\n\nWritten for this product.', () => `## Layout\n\n${text}`)
+  assert.equal(checkText(withLayout(layout)).filter((f) => f.message.includes('what changes, or')).length, 4)
+  assert.deepEqual(checkText(withLayout(layout.replace(/<[^>]+>/g, 'nothing'))), [])
+})

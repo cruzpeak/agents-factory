@@ -13,7 +13,7 @@ Delete this comment when filling it in. -->
 
 ## Stack
 
-<Framework, language, hosting, database, analytics, and the versions that matter.>
+<Framework, language, hosting, database, analytics, and the versions that matter. The default for the interface is in `.claude/skills/build-ui/SKILL.md`, "Code"; say what differs and why.>
 
 ## How it fits together
 

@@ -28,6 +28,7 @@ Claude Code skills live in the product repo (`.claude/skills/<name>/SKILL.md`), 
 | `interview-prep` | 2, 4 | Screener, script and consent line for a round, from [`interviews.md`](interviews.md) | Built ([`.claude/skills/interview-prep`](../../.claude/skills/interview-prep/SKILL.md)) |
 | `interview-synthesis` | 2, 4, 6 | Turns notes into labelled interview files and updates `users.md`; refuses names and contact details | Built ([`.claude/skills/interview-synthesis`](../../.claude/skills/interview-synthesis/SKILL.md)) |
 | `design-system` | 3 | Runs the brand intake and fills `DESIGN.md` from [`design-template.md`](design-template.md) | Built ([`.claude/skills/design-system`](../../.claude/skills/design-system/SKILL.md)) |
+| `build-ui` | 3, 4, 5 | The default way to build screens in every product: phone first, four breakpoints, tokens only, native elements, few client components. The product's `DESIGN.md` wins where they differ | Built ([`.claude/skills/build-ui`](../../.claude/skills/build-ui/SKILL.md)) |
 | `prototype` | 4 | Builds a clickable prototype on a preview branch, following `DESIGN.md` and Vercel's four passes | Built ([`.claude/skills/prototype`](../../.claude/skills/prototype/SKILL.md)) |
 | `ui-review` | 4, 5 | Run by the reviewing Grok bot: scripted browser at 390, 768 and 1280 px in each theme `DESIGN.md` defines, logged in with a test account when needed; checks against `DESIGN.md` and the Web Interface Guidelines; posts a verdict comment with linked screenshots | Built ([`.claude/skills/ui-review`](../../.claude/skills/ui-review/SKILL.md)); Grok Bot reports it can already browse at set widths and themes |
 | `handoff` | All | Writes a handoff with every field from [`handoffs.md`](handoffs.md), including the friction note, and refuses an empty "not verified" | Built ([`.claude/skills/handoff`](../../.claude/skills/handoff/SKILL.md)) |
@@ -35,7 +36,7 @@ Claude Code skills live in the product repo (`.claude/skills/<name>/SKILL.md`), 
 | `retro` | Per milestone | Run by Grok Bot: follows [`retro-playbook.md`](retro-playbook.md), fills [`retro-template.md`](retro-template.md) and opens the change proposals | To build; the playbook works by hand until then |
 | `outcome-report` | 6 | Reads the metric before and after and drafts `outcomes.md` | Built ([`.claude/skills/outcome-report`](../../.claude/skills/outcome-report/SKILL.md)) |
 | `/web-interface-guidelines` | 4, 5 | Vercel's UI checklist as a Claude Code command | Exists ([Vercel](https://vercel.com/changelog/web-interface-guidelines-now-available-as-an-agent-command)) |
-| `ui-sdk` | 5 | How to build with UI SDK | Exists in agents-board |
+| `ui-sdk` | 5 | How to build with UI SDK, in a product that chose that library | Exists in agents-board |
 
 ## Checks in CI
 

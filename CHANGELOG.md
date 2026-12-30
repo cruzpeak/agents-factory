@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-29 A default way to build interfaces
+
+- **What changes:** a new skill, `build-ui`, is the default for every screen: phone first, Tailwind's four breakpoints, one centred column, tokens only, native elements before a component library, few client components, and what to check before handing over. The look stays each product's own. The onboarding tells the owner the default and asks only what should differ; a difference is written in `DESIGN.md` and `docs/product/decisions.md`. The `DESIGN.md` template's Layout section comes filled in. When a brand has no font, the Designer proposes up to two options and the owner picks one; with no pick, the product uses system fonts as before.
+- **Why:** the process covered the look and the review of a screen, but not how to build one, so each product decided again. The default comes from a live product whose responsive interface the owner wants repeated.
+- **Copy:** `.claude/skills/build-ui/`, the updated `design-system`, `prototype` and `ui-review` skills, and the new line under "Rules" in `agents-template.md`, into `AGENTS.md`. A product with its own `DESIGN.md` keeps it: it wins over the skill, so nothing needs a restyle.
+- **Pick up:** Recommended for products that still build screens.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-29 Phase handoffs live on card #1 for now
 
 - **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.

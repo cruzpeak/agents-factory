@@ -13,7 +13,7 @@ This guide ties together documents that already exist; it does not repeat them. 
 | 1. [Product brief](#1-product-brief) | `docs/product/vision.md` and the first opportunity | **Decides**: approves the brief (the client signs it too) | 30 to 45 min, plus the first call |
 | 2. [Project setup](#2-project-setup) | Product repository, board project, bot access | Clicks only they can do (create the repository, invite the bot, create the board project) | 15 min |
 | 3. [Roles](#3-roles) | `docs/roles/*.md`, one charter per role | **Decides**: confirms the team | 10 min |
-| 4. [Look](#4-look) | `DESIGN.md` draft and one sample screen | Sends references; approves the sample screen when it is ready | 30 min |
+| 4. [Look](#4-look) | `DESIGN.md` draft and one sample screen | Sends references; says if anything in the default way of building screens should differ; approves the sample screen when it is ready | 30 min |
 | 5. [Metrics](#5-metrics) | Analytics account, north star and first outcome metric written down | Creates the analytics account (agents cannot sign up) | 10 min |
 | 6. [First milestone](#6-first-milestone) | `docs/milestones/milestone-1.md` and the first cards on the board | **Decides**: picks and approves the first milestone | 20 min |
 | 7. [Working agreement](#7-working-agreement) | `docs/product/working-agreement.md` | Reads and approves; usually the default | 10 min |
@@ -112,14 +112,15 @@ There is no Supervisor: the board does the relaying. Roles such as DBA, Security
 
 **Who:** the Designer; the owner or the client supplies references and approves.
 
-**Uses:** [`brand-to-design.md`](blueprint/brand-to-design.md) and the [`DESIGN.md` template](blueprint/design-template.md). Most brand answers already came in with the intake questionnaire (questions 12 to 17), so the brand intake only asks what is missing.
+**Uses:** [`brand-to-design.md`](blueprint/brand-to-design.md), the [`DESIGN.md` template](blueprint/design-template.md) and the [`build-ui`](../.claude/skills/build-ui/SKILL.md) skill, the default way we build screens. Most brand answers already came in with the intake questionnaire (questions 12 to 17), so the brand intake only asks what is missing.
 
 **Steps:**
 
 1. Fill the brand intake from the questionnaire; ask the owner or the client only the open questions, in one message.
 2. The owner or the client sends three reference products and any brand material (logo, colours, fonts).
-3. Write `DESIGN.md` from the template and build one sample screen in light and dark at 390, 768 and 1280 px, as `brand-to-design.md` describes.
-4. Open the pull request with the screenshots and hand it to the owner for approval.
+3. Tell the owner the default in two lines, in the same message as step 1's questions: phone first, one centred column, Tailwind's four breakpoints, light and dark, Next.js with Tailwind and no component library. Ask only whether anything should differ. No answer means the default. A difference goes in `DESIGN.md` (or `docs/tech/architecture.md` for the stack) and in `docs/product/decisions.md`.
+4. Write `DESIGN.md` from the template and build one sample screen in light and dark at 390, 768 and 1280 px, following `brand-to-design.md` and `build-ui`.
+5. Open the pull request with the screenshots and hand it to the owner for approval.
 
 **Done when:** the `DESIGN.md` pull request is open with the sample screen. Its approval is the blueprint's phase 3 gate. Work that has no screens can start before it; cards that build screens wait for it.
 
@@ -186,7 +187,7 @@ Copy this list into the handoff that closes the onboarding and tick each line wi
 - [ ] The product repository is private, the bot can push and open pull requests, and the framework-only files are gone
 - [ ] The product is a project on the board, and each agent is a member with its role
 - [ ] One charter per role is merged in `docs/roles/`
-- [ ] The `DESIGN.md` pull request is open with the sample screen (approved, or screen cards wait for it)
+- [ ] The `DESIGN.md` pull request is open with the sample screen (approved, or screen cards wait for it), and anything that differs from the `build-ui` default has its row in `docs/product/decisions.md`
 - [ ] The analytics account exists, and the outcome metric and its events are written down
 - [ ] `docs/milestones/milestone-1.md` is approved and its cards are on the board
 - [ ] `docs/product/working-agreement.md` is merged
