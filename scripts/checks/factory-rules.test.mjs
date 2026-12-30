@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readlinkSync, symlinkSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { test } from 'node:test'
-import { differences, plan, renderBlock, withBlock, withFactoryLine } from '../sync-agents.mjs'
+import { differences, missingLinks, plan, renderBlock, withBlock, withFactoryLine } from '../sync-agents.mjs'
 import { BEGIN, END, MANIFEST, blockOf, check } from './factory-rules.mjs'
 import { REPO, repoWith } from './fixtures.mjs'
 
@@ -82,4 +83,43 @@ test('fails when the markers are removed', inFactory, () => {
   const { root } = synced()
   writeFileSync(path.join(root, 'AGENTS.md'), PRODUCT_AGENTS)
   assert.match(check(root).findings[0].message, /no complete block/)
+})
+
+const sync = (root, ...args) => spawnSync(process.execPath, [path.join(REPO, 'scripts/sync-agents.mjs'), root, '--only', 'rules', ...args], { encoding: 'utf8' })
+const SKILL = '.agents/skills/evidence/SKILL.md'
+
+test('copies the evidence skill, links it for Claude Code, and points the shared rules at it', inFactory, () => {
+  const root = repoWith({ 'AGENTS.md': PRODUCT_AGENTS })
+  assert.equal(sync(root).status, 0)
+  const skill = readFileSync(path.join(root, SKILL), 'utf8')
+  assert.ok(skill.startsWith('---\nname: evidence\n'), 'front matter stays first')
+  assert.match(skill, /Copied from agents-factory/)
+  assert.equal(readlinkSync(path.join(root, '.claude/skills/evidence')), '../../.agents/skills/evidence')
+  assert.equal(readFileSync(path.join(root, '.claude/skills/evidence/SKILL.md'), 'utf8'), skill)
+  assert.ok(!existsSync(path.join(root, '.cursor')), 'no .cursor folder is made for a product without one')
+  assert.ok(readFileSync(path.join(root, 'AGENTS.md'), 'utf8').includes(`](${SKILL})`))
+  assert.deepEqual(check(root).findings, [])
+  assert.equal(sync(root, '--check').status, 0)
+})
+
+test('fails when the copied skill is edited, and --check fails when its link is missing', inFactory, () => {
+  const { root } = synced()
+  assert.equal(sync(root, '--check').status, 1, 'the link is missing')
+  assert.match(sync(root, '--check').stdout, /\.claude\/skills\/evidence/)
+  writeFileSync(path.join(root, SKILL), 'edited')
+  assert.match(check(root).findings.map((f) => `${f.file} ${f.message}`).join(), /evidence\/SKILL\.md was changed by hand/)
+})
+
+test('adds a .cursor/skills link when the product has that folder', inFactory, () => {
+  const { root } = synced({ '.cursor/skills/own/SKILL.md': 'x' })
+  assert.deepEqual(Object.keys(missingLinks(root)), ['.claude/skills/evidence', '.cursor/skills/evidence'])
+})
+
+test('adds no link when the whole skills folder is one, or when something is already there', inFactory, () => {
+  const linked = repoWith({ 'AGENTS.md': PRODUCT_AGENTS, '.agents/skills/own/SKILL.md': 'x', '.claude/settings.json': '{}' })
+  symlinkSync('../.agents/skills', path.join(linked, '.claude/skills'))
+  assert.equal(sync(linked).status, 0)
+  assert.ok(existsSync(path.join(linked, '.claude/skills/evidence/SKILL.md')))
+  assert.equal(sync(linked, '--check').status, 0)
+  assert.deepEqual(missingLinks(repoWith({ '.claude/skills/evidence/SKILL.md': 'own' })), {})
 })

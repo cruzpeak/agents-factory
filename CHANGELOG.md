@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2026-12-30 Evidence skill by sync
+
+- **What changes:** `scripts/sync-agents.mjs` copies the `evidence` skill into a product and links it from `.claude/skills/` (and from `.cursor/skills/` when the product has it). The shared rules tell every agent to read it before claiming something is verified or reviewing such a claim. `pnpm check:factory-rules` fails when the copy is edited by hand.
+- **Why:** the skill existed only here, so rules in a product could point at a file that was not there.
+- **Copy:** run `node scripts/sync-agents.mjs <product-dir>`. It replaces copying the skill and its link by hand in "Shared evidence skill" below, and gives a product the skill that "Reviewers load the author's skills" needs. The other steps of both stay.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-28 Reviewers load the author's skills
 
 - **What changes:** before reviewing, every reviewer, any tool, reads `AGENTS.md`, `REVIEW.md`, the `evidence` skill and every skill or area rule that matches the changed files, from the base branch. A pull request that changes those instructions is not judged by its own new rules. The review ends with `Skills read:` and the base SHA.
@@ -28,7 +36,7 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 
 - **What changes:** a new skill, `evidence`, says what counts as verified. Authors and reviewers label each claim VERIFIED, REPORTED or UNKNOWN, and each kind of change has the evidence it must show. A pull request template has the matching sections, and the review template treats missing evidence as a blocker.
 - **Why:** the shared rules ask for evidence but do not say what is enough, so each agent decided for itself.
-- **Copy:** `.agents/skills/evidence/` and the link `.claude/skills/evidence`; the new line under "Always check" in `review-template.md`, into `REVIEW.md`; `.github/pull_request_template.md`, or its sections if the product has its own. Point to the skill from the product's `AGENTS.md`. `scripts/sync-agents.mjs` does not copy these files.
+- **Copy:** `.agents/skills/evidence/` and the link `.claude/skills/evidence`; the new line under "Always check" in `review-template.md`, into `REVIEW.md`; `.github/pull_request_template.md`, or its sections if the product has its own. Point to the skill from the product's `AGENTS.md`. `scripts/sync-agents.mjs` copies the skill and its link since 2026-12-30, and none of the rest.
 - **Pick up:** Recommended.
 - **Pull request:** the pull request that added this entry.
 

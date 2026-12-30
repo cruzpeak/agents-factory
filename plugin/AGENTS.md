@@ -8,7 +8,7 @@ Edit these in [agents-factory](https://github.com/cruzpeak/agents-factory/blob/m
 - Stop only processes you started, by port or saved process id, never `pkill -f` or `killall`: other agents share the machine.
 - Do not discard work: no `git reset --hard`, `git clean` or plain `--force` push. After a rebase, use `--force-with-lease` on your own branch.
 - Secrets stay in env files outside git. Do not print or commit them.
-- Show evidence (command and result, screenshot, link), never "should work". Say what you did not verify and why; a check that did not run is not a pass. Say "ready for review", never "ready to merge".
+- Show evidence (command and result, screenshot, link), never "should work". Before you claim something is verified, or review such a claim, read [`evidence`](../.agents/skills/evidence/SKILL.md). Say what you did not verify and why; a check that did not run is not a pass. Say "ready for review", never "ready to merge".
 - Plain language, short sentences, result first. Documents: lists and tables before prose, one to two screens, relative Markdown links, never `[[wikilinks]]`, in their own language (new ones in English unless the product says otherwise).
 - Name people by role or label, never contact details.
 - If production breaks, open [`log-incident`](playbooks/log-incident.md). If the owner states a preference or habit, open [`capture-note`](playbooks/capture-note.md). If a session changed or learned something, end with [`wrap-up`](playbooks/wrap-up.md): it says where knowledge goes. The factory plugin, where installed, offers playbooks as `/factory:<name>`.
