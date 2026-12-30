@@ -2,7 +2,7 @@
 
 How we run a product for its whole life, from an idea to an MVP in production and on through every later release. It follows Marty Cagan's *Inspired*: a small product team does **discovery** (decide what is worth building, by testing ideas with real users cheaply) and **delivery** (build it well) at the same time, and judges itself by outcomes, not features shipped.
 
-Status: draft, 2026-12-08. It is the framework's process for starting and running a product; agents-board, the tool, builds this know-how into its board. Where this blueprint and `docs/SPEC.md` differ, the spec describes what agents-board does today and this file describes the process we want; changes reach the spec through its own decisions.
+Status: draft, 2026-12-08. It is the framework's process for starting and running a product; agents-board, the tool, builds this know-how into its board. Where this blueprint and agents-board's `specs/SPEC.md` differ, the spec describes what agents-board does today and this file describes the process we want; changes reach the spec through its own decisions.
 
 ## Where this lives
 
@@ -39,7 +39,7 @@ The templates in this folder are what agents-factory copies into each product re
 | [`feedback-loop.md`](feedback-loop.md) | How the team learns from each milestone: flow numbers, friction notes, the retro, change proposals and how they are checked |
 | [`retro-playbook.md`](retro-playbook.md) | Grok Bot's steps for the retro |
 | [`retro-template.md`](retro-template.md) | `docs/milestones/milestone-<n>-retro.md`, one per milestone |
-| `.claude/skills/`, `scripts/checks/` and `.github/workflows/` at this repository's root | The same paths: the agent skills and the CI checks, which skip themselves until the product has the files they read |
+| `.agents/skills/`, `.claude/skills/`, `scripts/checks/` and `.github/workflows/` at this repository's root | The same paths: the agent skills and the CI checks, which skip themselves until the product has the files they read |
 
 ## Principles
 
@@ -143,7 +143,7 @@ The opportunity assessment answers, in one line each: (1) what problem does this
 | | |
 | --- | --- |
 | Who | The delivery flow: Product splits the opportunity into cards; Developer builds; Tech Lead and Designer review; QA validates |
-| Activities | Cards through Backlog, Refining, Awaiting approval, Ready, In development, In review, QA on PRE, Done ([agents-board `docs/SPEC.md`](https://github.com/cruzpeak/agents-board/blob/main/docs/SPEC.md) section 4); analytics events for the outcome metric built in from the first card |
+| Activities | Cards through Backlog, Refining, Awaiting approval, Ready, In development, In review, QA on PRE, Done ([agents-board `specs/SPEC.md`](https://github.com/cruzpeak/agents-board/blob/main/specs/SPEC.md) section 4); analytics events for the outcome metric built in from the first card |
 | Repo output | Code, tests, `docs/` updated in each pull request |
 | Gate | Every card Done with QA evidence; the outcome metric is being recorded; the owner merges each pull request |
 
