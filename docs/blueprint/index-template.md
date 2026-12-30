@@ -16,6 +16,7 @@ archives a document. Delete this comment when filling it in. -->
 ## Always
 
 - [AGENTS.md](../AGENTS.md): how to work in this repository
+- [Lessons](lessons.md): what agents learned while working here; read before starting
 - [Decisions](product/decisions.md): what was decided and what is still open
 - [Working agreement](product/working-agreement.md) · [Roles](roles/)
 

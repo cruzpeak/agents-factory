@@ -101,7 +101,7 @@ There is no Supervisor: the board does the relaying. Roles such as DBA, Security
 
 1. Propose the team from the brief, as the lean team plus or minus any role, each change with one line of reason.
 2. Bring the owner one Decision: this team, or a change.
-3. Write one charter per role in `docs/roles/<role>.md` from the charter template, in one pull request. Each charter's "Writes" table takes that role's rows from [`documentation.md`](blueprint/documentation.md), so every agent knows which documents it keeps and when.
+3. Write one charter per role in `docs/roles/<role>.md` from the charter template, in one pull request. Each charter's "Writes" table takes that role's rows from [`documentation.md`](blueprint/documentation.md), so every agent knows which documents it keeps and when. Its "Improves" table takes the role's number and guard from [`feedback-loop.md`](blueprint/feedback-loop.md#each-role-owns-its-process).
 4. The owner adds the agents to the board project with their roles. Only the owner gives a bot access to a project.
 
 **Done when:** the charters are merged and each agent is a member of the board project with its role.

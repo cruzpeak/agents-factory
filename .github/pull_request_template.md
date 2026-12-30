@@ -15,3 +15,10 @@
 ## Deferred
 
 <!-- What was left out on purpose, and where it is tracked. Write "nothing" if nothing was. -->
+
+## Friction
+
+<!-- "nothing" is an answer. The retro searches for these two lines. -->
+
+Slowed by:
+Missing from the handoff I got:

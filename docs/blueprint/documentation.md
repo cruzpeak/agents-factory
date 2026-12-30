@@ -14,6 +14,7 @@ DESIGN.md            the design system (tools and checks read it here)
 REVIEW.md            the review checklist, for every reviewer
 docs/
   INDEX.md           start here: every active document, by stage, one line each
+  lessons.md         what agents learned while working, and the process changes being checked
   product/
     vision.md        who it is for, the problem, the goal, non-goals, metric, current objectives
     users.md         personas, jobs, top pains with quotes, journey
@@ -36,6 +37,7 @@ specs/               living feature specs and their test table, only for apps wi
 | Stage | Document | Written by | Updated |
 | --- | --- | --- | --- |
 | Always | `docs/INDEX.md` | Product agent | When a document is added, renamed or archived |
+| Always | `docs/lessons.md` | Every agent (`wrap-up` playbook); kept tidy by the Process coach | In the pull request of the work that taught it; created with the first lesson |
 | Always | `AGENTS.md` | Tech Lead; the shared rules block between the factory markers comes from agents-factory | When commands, workflow or review rules change; the block only through `scripts/sync-agents.mjs` |
 | Always | `REVIEW.md` | Tech Lead | When a bug gets past review, through the [feedback loop](feedback-loop.md#when-a-bug-gets-past-review) |
 | Always | `docs/product/decisions.md` | Product agent; Tech Lead for technical rows | When a decision is taken, in the same pull request |
@@ -58,7 +60,7 @@ The table above is copied, role by role, into the "Writes" section of each chart
 
 ## Rules
 
-1. **Start at the index.** Agents read `AGENTS.md`, `docs/INDEX.md`, their charter and what the card links to, and nothing else by default. `INDEX.md` fits on one screen.
+1. **Start at the index.** Agents read `AGENTS.md`, `docs/INDEX.md`, `docs/lessons.md`, their charter and what the card links to, and nothing else by default. `INDEX.md` fits on one screen.
 2. **One place per fact.** A rule or a number lives in one file; others link to it.
 3. **Living documents only.** A document is updated in place, and git keeps its history. No dates or versions in file names, except interview notes and ADRs, which are records by nature.
 4. **No one-off snapshots.** An audit, a health check or the notes of a fix go in the pull request or on the card, not in a new file. If something from it must last, it goes into the living document it concerns.
@@ -68,7 +70,7 @@ The table above is copied, role by role, into the "Writes" section of each chart
 
 ## Journal
 
-Each milestone keeps one journal, `docs/milestones/milestone-<n>-journal.md` ([`journal-template.md`](journal-template.md)), shared by every agent, so how the work went is kept in the repository and not only on the board. The agent that did a card's main work adds one entry, newest first, in the pull request that finishes the card: what it delivered, what went well, what got in the way, and one learning. Five lines at most. It complements the friction notes, which stay on each handoff on the board: the journal looks back at the whole card. The Process coach reads it for the retro, and it closes with the milestone; the next milestone starts a new one.
+Each milestone keeps one journal, `docs/milestones/milestone-<n>-journal.md` ([`journal-template.md`](journal-template.md)), shared by every agent, so how the work went is kept in the repository and not only on the board. The agent that did a card's main work adds one entry, newest first, in the pull request that finishes the card: what it delivered, what went well, what got in the way, and one learning. Five lines at most. It complements the friction notes, which stay on each handoff on the board: the journal looks back at the whole card. A learning the next card needs also goes to `docs/lessons.md`, which agents read before they start; the journal is read at the retro. The Process coach reads it for the retro, and it closes with the milestone; the next milestone starts a new one.
 
 ## Decisions
 
@@ -80,7 +82,7 @@ Every document starts with four properties, which Obsidian shows as properties a
 
 ```yaml
 ---
-type: vision        # index, vision, users, decisions, outcomes, agreement, opportunity, research, milestone, journal, retro, charter, architecture, release, adr, incidents
+type: vision        # index, vision, users, decisions, outcomes, agreement, opportunity, research, milestone, journal, retro, charter, architecture, release, adr, incidents, lessons
 status: active      # draft, active, superseded, archived
 owner: product      # the role that keeps it current
 updated: 2026-12-12
@@ -113,6 +115,7 @@ Opportunities also keep `stage` and `client`, which the opportunities check read
 | [`release-template.md`](release-template.md) | `docs/tech/release.md` |
 | [`adr-template.md`](adr-template.md) | `docs/tech/adr/NNNN-<slug>.md` |
 | [`incident.md`](../../plugin/templates/incident.md) (shared playbook template) | `docs/tech/incidents.md` |
+| [`lessons.md`](../../plugin/templates/lessons.md) (shared playbook template) | `docs/lessons.md` |
 | [`design-template.md`](design-template.md) | `DESIGN.md` |
 
 `users.md`, `outcomes.md` and the interview notes take their shape from the skills that write them (`interview-synthesis`, `outcome-report`).

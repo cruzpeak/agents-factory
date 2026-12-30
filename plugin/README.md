@@ -7,6 +7,7 @@ agents-factory is the one place that says how agents behave in every product: wh
 | If the thing you learned is... | It goes to | How |
 | --- | --- | --- |
 | True about one product (a decision, an incident, a fact about its code, users or design) | That product's repository, in the document [`documentation.md`](../docs/blueprint/documentation.md) names | Pull request, like the code |
+| About how the agents worked in one product | That product's `docs/lessons.md` | In the pull request of the work |
 | About how the agents or the process work, for every product | agents-factory | Pull request, through the [feedback loop](../docs/blueprint/feedback-loop.md) |
 | About the owner, or spanning several products | The owner's private notes repository, in `_inbox/` | Commit, following that repository's own `AGENTS.md` |
 | Only useful to the current task | Nowhere: the card, the handoff or the pull request holds it | Nothing to save |
@@ -25,9 +26,11 @@ plugin/                           the plugin "factory"
     record-decision.md            to the product's docs/product/decisions.md, and an ADR when needed
     log-incident.md               to the product's docs/tech/incidents.md
     wrap-up.md                    end of a session that changed or learned something: route it
+    improve-process.md            a lesson seen twice: one small, measured change, for the owner to merge
   templates/
     note.md                       one note
     incident.md                   the product's incident log
+    lessons.md                    the product's lessons, and the process changes being checked
   skills/                         one thin skill per playbook, which only points at it
 scripts/sync-agents.mjs           copies the shared rules into a product repository
 scripts/checks/factory-rules.mjs  fails when a product's copy was edited by hand
@@ -39,7 +42,7 @@ The shared rules ([`AGENTS.md`](AGENTS.md)) are one short list, because every se
 
 | Tool | Rules | Playbooks | Skills |
 | --- | --- | --- | --- |
-| Claude Code, local and cloud | The block in the product's `AGENTS.md` (through `CLAUDE.md` → `@AGENTS.md`) | The plugin, and the copies in `.agents/factory/` | Where the plugin is installed: `/factory:capture-note`, `/factory:record-decision`, `/factory:log-incident`, `/factory:wrap-up` |
+| Claude Code, local and cloud | The block in the product's `AGENTS.md` (through `CLAUDE.md` → `@AGENTS.md`) | The plugin, and the copies in `.agents/factory/` | Where the plugin is installed: `/factory:capture-note`, `/factory:record-decision`, `/factory:log-incident`, `/factory:wrap-up`, `/factory:improve-process` |
 | Other agents that read `AGENTS.md` | The block in `AGENTS.md` | The copies in `.agents/factory/` | None needed: they follow the playbooks directly |
 
 ## One-time setup

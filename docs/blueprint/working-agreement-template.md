@@ -29,7 +29,8 @@ Approved by the owner on <date>.
 | Whether code is good enough to merge | Reviewers give verdicts; the owner merges | Developer |
 | Whether a card passes QA: on staging after the merge, or on the pull request's preview before it when there is no staging | QA | |
 | Changes to `DESIGN.md` | The owner | Designer |
-| Changes to this agreement or to a charter | The owner | Product agent |
+| Changes to this agreement | The owner | Product agent |
+| Changes to a role's charter, skills or checks | The owner, by merging | The role that owns it, or the Process coach after a retro ([feedback loop](feedback-loop.md#each-role-owns-its-process)) |
 
 ## How the owner is asked
 

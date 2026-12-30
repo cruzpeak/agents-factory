@@ -17,9 +17,10 @@ In this order:
 1. **The last retro** in `docs/milestones/`, if there is one: its problems, its proposals and their pull requests (merged, closed or still open).
 2. **Every card that reached Done in the milestone**, and every card that is still open but was touched in it: the handoff entries (with their friction notes), questions, Decisions, blocks and stage moves. Use the board's agent API (`get_card`, `get_messages`) or the card pages.
 3. **The milestone's journal**, `docs/milestones/milestone-<n>-journal.md`: one entry per card, with what went well, what got in the way and what the agent learned. Its "Got in the way" lines are grouped with the friction notes in step 5; its "Went well" lines say what to keep.
-4. **The pull requests** of those cards: review verdicts and "changes needed" rounds.
-5. **The flow report** from agents-board, once it exists. Until then you count the numbers yourself (step 3).
-6. **The factory changelog** ([`CHANGELOG.md`](../../CHANGELOG.md) in agents-factory): entries newer than the `Factory:` line in the product's `AGENTS.md`.
+4. **The lessons**, `docs/lessons.md`: rows seen twice that nobody acted on, and every change under "Being checked".
+5. **The pull requests** of those cards: review verdicts and "changes needed" rounds.
+6. **The flow report** from agents-board, once it exists. Until then you count the numbers yourself (step 3).
+7. **The factory changelog** ([`CHANGELOG.md`](../../CHANGELOG.md) in agents-factory): entries newer than the `Factory:` line in the product's `AGENTS.md`.
 
 Do not read chat outside the board and the repo, and do not copy personal data into the retro: name people by role (the owner, the client, User A).
 
@@ -27,15 +28,17 @@ Do not read chat outside the board and the repo, and do not copy personal data i
 
 Fill the six flow numbers in the template ([`feedback-loop.md`, "Flow numbers"](feedback-loop.md#flow-numbers)). Counting by hand, write "counted by hand" and note anything you could not count. Put the previous retro's values beside them so the change shows.
 
+Then fill the role numbers: each role's number and guard, from its charter ([defaults](feedback-loop.md#each-role-owns-its-process)). Count them yourself, even when the role already did, and say over how many cards.
+
 ## 4. Check the last changes
 
-For each change merged since the last retro, look at the number it named and record keep, roll back, or one more milestone ([`feedback-loop.md`, "Checking a change"](feedback-loop.md#checking-a-change)). A rollback becomes one of this retro's proposals.
+For each change merged since the last retro, from a retro or from a role, look at the number it named and record keep, roll back, or one more milestone ([`feedback-loop.md`, "Checking a change"](feedback-loop.md#checking-a-change)). A rollback becomes one of this retro's proposals.
 
 ## 5. Find the problems
 
 Go through the friction notes and the numbers together:
 
-1. **Group the friction notes** and the journal's "Got in the way" lines. Put notes that describe the same thing together ("no test account", "didn't know which login to use" are one group). Note the cards each group comes from.
+1. **Group the friction notes**, the open lessons and the journal's "Got in the way" lines. Put notes that describe the same thing together ("no test account", "didn't know which login to use" are one group). Note the cards each group comes from.
 2. **Look at the numbers for outliers.** The slowest stage, the cards sent back, the Decisions that waited longest. For each, open the cards and find the reason in their threads.
 3. **List candidate problems.** A problem is a pattern, not one bad day. It needs evidence from **at least 2 cards**, or 1 card where it cost a day or more, broke something in production or reached the client.
 
@@ -47,7 +50,7 @@ Rank the candidates by, in order:
 2. **Repeat:** it showed up in the last retro too.
 3. **Ease:** a fix that is one line in a charter or one check beats a new role or a new stage.
 
-Take the top three; fewer is fine. List the rest under "Also seen" in one line each, so the next retro can see them repeat. Prefer removing a step to adding one: the method must solve a problem, not become one.
+Take the top three, minus the process changes roles already have open; fewer is fine. Leave to a role what it is already fixing: your problems are the ones that cross roles or that nobody picked up. List the rest under "Also seen" in one line each, so the next retro can see them repeat. Prefer removing a step to adding one: the method must solve a problem, not become one.
 
 ## 7. Write the evidence
 
