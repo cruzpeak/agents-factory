@@ -62,6 +62,14 @@ Source: <counted by hand | from the board report>
 
 -
 
+## Design findings
+
+<!-- From the second evidence pass. Any destination except "no change" takes one of the retro's three places; findings that do not fit go under "Also seen". No pull request until the owner answers. "None" if there are none. -->
+
+| Finding | Fact, inference or open question | Evidence | Proposed destination | Owner's decision |
+| --- | --- | --- | --- | --- |
+| | | <links> | <DESIGN.md, reference, exemplar, lint check, coverage gap or no change> | Pending |
+
 ## For agents-board
 
 <!-- Board problems for the owner, who builds agents-board. No pull request is opened there. -->
@@ -75,3 +83,13 @@ Source: <counted by hand | from the board report>
 | Entry | Pick up? | Why |
 | --- | --- | --- |
 | | Recommended / Optional / Not for us | |
+
+## Raw evidence
+
+<!-- From the first evidence pass: one line each, with a link, a short quote and the card. The owner does not need to read it. -->
+
+<details><summary>Links and quotes</summary>
+
+-
+
+</details>

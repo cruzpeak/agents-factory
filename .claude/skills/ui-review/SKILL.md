@@ -45,6 +45,8 @@ Screenshots: [390 light](<link>) · [390 dark](<link>) · [768 light](<link>) ·
 
 Keep the verdict line in exactly that form, and list the biggest defects first. Drop the links of a theme the product does not have.
 
+When a defect matches a file in `.claude/skills/design-system/exemplars/`, read on the base branch, end that defect's line with `Exemplar: [<file name>](<link>)`. The exemplar gives the reason; the defect still names the rule it breaks. With no match, add nothing.
+
 ## Rules
 
 - A verdict counts only for the current commit. After new commits, review again.

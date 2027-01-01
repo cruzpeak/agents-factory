@@ -23,6 +23,15 @@ In this order:
 
 Do not read chat outside the board and the repo, and do not copy personal data into the retro: name people by role (the owner, the client, User A).
 
+### Evidence, in two passes
+
+Do them one after the other, so that what you hope to propose does not decide what you collect.
+
+1. **Gather.** From the milestone's pull requests and handoffs, list the raw evidence: a link, a short quote and the card, one line each. Do not group, judge or propose yet. Say what you could not open. It goes at the end of the retro file, under "Raw evidence".
+2. **Sort.** Open each link again and split the list into **verified facts** (the link shows it), **inferences** (your reading of several facts) and **open questions**. Then propose a destination for each finding, and edit nothing but the retro file. A process problem goes on to step 5. A design finding becomes a row under "Design findings", with one of the destinations in the [rule intake](../../.claude/skills/design-system/rule-intake.md#destination).
+
+**The owner decides** each design finding. It stays pending, with no pull request, until they answer. Any destination except "no change" takes one of the retro's three places (step 6). Once accepted, its pull request carries the usual body (step 8) and the filled-in intake.
+
 ## 3. Count
 
 Fill the six flow numbers in the template ([`feedback-loop.md`, "Flow numbers"](feedback-loop.md#flow-numbers)). Counting by hand, write "counted by hand" and note anything you could not count. Put the previous retro's values beside them so the change shows.
@@ -60,7 +69,7 @@ For each of the top three, in the retro file:
 
 ## 8. Propose
 
-For each problem with a change: open one draft pull request, in the repo where it belongs ([`feedback-loop.md`, "Where it goes"](feedback-loop.md#where-it-goes)), with the body from "What the pull request carries". Link each pull request from the retro file. Board problems go only into the retro's "For agents-board" list, for the owner.
+Design findings wait for the owner's answer (step 2). For each other problem with a change: open one draft pull request, in the repo where it belongs ([`feedback-loop.md`, "Where it goes"](feedback-loop.md#where-it-goes)), with the body from "What the pull request carries". Link each pull request from the retro file. Board problems go only into the retro's "For agents-board" list, for the owner.
 
 ## 9. Deliver
 
