@@ -45,6 +45,7 @@ Can a check enforce it by reading the code, without rendering the page?
 
 It needs product context to judge: guidance.
 It sets a new standard: the owner decides first, whichever way the tree goes.
+Either way: keep an example, or the check's test, that shows when the mistake comes back.
 ```
 
 "Guidance" is any destination above except the lint check. A check that starts to need many exceptions goes back to guidance.
