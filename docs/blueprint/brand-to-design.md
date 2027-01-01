@@ -40,6 +40,7 @@ Before any product screen is built, the Designer builds one representative scree
 - Tokens only in components: no raw colours. The repo's contrast and design tests enforce the palette (in agents-board: `tests/contrast.test.ts`, `e2e/design.spec.ts`).
 - Every UI pull request is reviewed against `DESIGN.md` and Vercel's [Web Interface Guidelines](https://vercel.com/design/guidelines) (`/web-interface-guidelines` in Claude Code), with screenshots in both themes.
 - Changing the system is a pull request with before and after screenshots, approved by the owner.
+- Every new or changed design rule fills in the [rule intake](../../.claude/skills/design-system/rule-intake.md): its reason, evidence, examples and where it goes.
 
 ## Process we follow
 

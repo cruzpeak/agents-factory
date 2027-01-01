@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Runs the brand intake and fills DESIGN.md from docs/blueprint/design-template.md, with light and dark themes that pass contrast (phase 3). Use when a product needs its design system, or when its look changes.
+description: Runs the brand intake and fills DESIGN.md from docs/blueprint/design-template.md, with light and dark themes that pass contrast (phase 3). Also holds the reasons behind design rules and the intake for new ones. Use when a product needs its design system, when its look changes, or when a design rule is proposed, added or changed.
 ---
 
 # Design system
@@ -28,3 +28,13 @@ Copy `docs/blueprint/design-template.md` to `DESIGN.md` at the root and fill it 
 Open the `DESIGN.md` pull request and send the Brand and design handoff (`handoff` skill) from Designer to the owner, with the pull request and the screenshots. The owner approves the screen; the client, if any, approves the look.
 
 After the merge, `DESIGN.md` wins over the code. Changing it takes a pull request with before and after screenshots in both themes.
+
+## Reasons behind the rules
+
+`DESIGN.md` says what the rule is; these files, next to this one, say why. Open only the one you need:
+
+- `exemplars/`: one file per decision from a merged pull request, with a bad and a good example. Read the ones that match the screen you are working on. Add one by copying `exemplars/_template.md`; an empty folder is fine, an invented example is not.
+- `coverage-gaps.md`: areas with no standard yet. Check it before treating a choice of yours as a rule.
+- `rule-intake.md`: the checklist every new or changed design rule fills in, and how to choose between a lint check and guidance. A new standard needs the owner's decision.
+
+They link to the file that owns each rule and never repeat its content.

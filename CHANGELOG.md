@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2027-01-01 Reasons behind design rules
+
+- **What changes:** the `design-system` skill gains a place for the reasons behind design rules: exemplars from merged pull requests, a list of areas with no standard yet, and a checklist every new or changed design rule fills in, which also decides between a lint check and guidance. `ui-review` cites an exemplar when a defect matches one. The retro gathers evidence in one pass and sorts it in a second; design findings wait for the owner's decision and count toward its three changes.
+- **Why:** agents could read the rules but not why they exist. Based on Vercel's [Teaching agents product design at Vercel](https://vercel.com/blog/teaching-agents-product-design-at-vercel).
+- **Copy:** `.claude/skills/design-system/`, `.claude/skills/ui-review/SKILL.md`, `docs/blueprint/brand-to-design.md`, `retro-playbook.md` and `retro-template.md`. `exemplars/` starts with a template only; fill it from the product's own merged pull requests, and adjust `coverage-gaps.md` to its `DESIGN.md`. `scripts/sync-agents.mjs` does not copy these files.
+- **Pick up:** Recommended for a product with an interface.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-29 Phase handoffs live on card #1 for now
 
 - **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.
