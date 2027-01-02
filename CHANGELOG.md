@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2027-01-02 Say whether a pull request can be undone
+
+- **What changes:** every pull request says "Undo: two-way / one-way", with a one-line reason, and its "Blast radius", what it could break if it is wrong. A one-way pull request gets a full read from the owner whatever its risk tier. The owner still merges everything.
+- **Why:** the risk tier comes from the files a pull request touches, so it does not show a change that cannot be taken back. The idea comes from the [`pr` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) in mattpocock/skills.
+- **Copy:** the "Risk" section of `.github/pull_request_template.md`, into the product's own template if it has one. Run `node scripts/sync-agents.mjs <product-dir> --only governance` for the governance kit's README.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-29 Phase handoffs live on card #1 for now
 
 - **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.
