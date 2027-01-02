@@ -56,6 +56,12 @@ Each problem the retro picks becomes **one** pull request. A retro proposes at m
 
 The test for the first two rows: would this still be true for a product with different users and a different stack? Yes means agents-factory. When unsure, start in the product repo; a change that proves itself in two products moves to agents-factory.
 
+### A check before a written rule
+
+**If a check can catch the mistake reliably, the fix is a new check** in `scripts/checks/`, with a test that fails on the mistake and passes without it. `REVIEW.md`, charters and other written rules are only for judgement calls, which no check can decide. When a proposal writes a rule instead, its "Change" section says why a check cannot catch it.
+
+A new check is a change like any other: it goes where the table above says, names its number and counts toward the three.
+
 ### What the pull request carries
 
 The pull request title follows the repository's convention (`docs: ...` for a process change). The body has these sections:
@@ -103,7 +109,7 @@ A small extra step for products whose code Claude reviews (`/code-review` or Cod
 2. **Add it to the test set.** That pull request joins the product's test set in `.claude/code-review/eval/`, committed by pull request, with a healthy pull request of similar size beside it.
 3. **Test review rules before merging them.** A change to `REVIEW.md` (from [`review-template.md`](review-template.md)) is a change proposal like any other. Its numbers to move are the eval's **recall** (known bugs caught) and **noise** (comments per review of a healthy pull request). Run the eval twice before the change to see how much the scores vary, then once with it; keep the rule only if recall rises by more than chance and noise does not.
 
-The retro lists bugs that got past review under "Also seen", and a pattern of them becomes a `REVIEW.md` proposal.
+The retro lists bugs that got past review under "Also seen", and a pattern of them becomes a proposal: a check if one can catch it, a `REVIEW.md` rule if not ([above](#a-check-before-a-written-rule)).
 
 Limits:
 

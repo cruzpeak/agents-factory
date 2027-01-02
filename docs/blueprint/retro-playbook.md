@@ -45,7 +45,7 @@ Rank the candidates by, in order:
 
 1. **Cost:** hours lost, or the number of cards affected. Waiting on the owner counts double, because their time is the scarcest.
 2. **Repeat:** it showed up in the last retro too.
-3. **Ease:** a fix that is one line in a charter or one check beats a new role or a new stage.
+3. **Ease:** a fix that is one check, or one line in a charter, beats a new role or a new stage.
 
 Take the top three; fewer is fine. List the rest under "Also seen" in one line each, so the next retro can see them repeat. Prefer removing a step to adding one: the method must solve a problem, not become one.
 
@@ -56,7 +56,7 @@ For each of the top three, in the retro file:
 - **What happens**, in one or two plain lines.
 - **Evidence:** links to the cards (and the exact entry where possible), quoted friction notes, and the number that shows it. At least the two cards from step 5.
 - **Cost:** what it cost in this milestone, in hours or cards.
-- **Proposed change** and where it goes (product repo, agents-factory, or "for agents-board").
+- **Proposed change** and where it goes (product repo, agents-factory, or "for agents-board"). If a check can catch the mistake reliably, the change is a new check in `scripts/checks/` with a test; a line in `REVIEW.md` or another written rule is only for a judgement call ([`feedback-loop.md`, "A check before a written rule"](feedback-loop.md#a-check-before-a-written-rule)). It counts toward the three.
 
 ## 8. Propose
 

@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2027-01-02 The retro builds a check by default
+
+- **What changes:** when a check can catch a mistake reliably, the retro proposes a new check in `scripts/checks/` with a test, not a written rule. `REVIEW.md` and written rules are for judgement calls. The limit of three changes per retro stays.
+- **Why:** a written rule works only when an agent reads and follows it; a check runs every time. The idea comes from the [`retro` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) in mattpocock/skills.
+- **Copy:** `docs/blueprint/feedback-loop.md` and `docs/blueprint/retro-playbook.md`.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2027-01-02 Say whether a pull request can be undone
 
 - **What changes:** every pull request says "Undo: two-way / one-way", with a one-line reason, and its "Blast radius", what it could break if it is wrong. A one-way pull request gets a full read from the owner whatever its risk tier. The owner still merges everything.
