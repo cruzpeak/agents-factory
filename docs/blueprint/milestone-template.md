@@ -21,9 +21,15 @@ not here. Delete this comment when filling it in. -->
 
 ## Cards
 
-| Card | Why | Opportunity |
-| --- | --- | --- |
-| <title> | <one line> | [<slug>](../opportunities/<slug>.md) |
+<!-- Every card:
+- is a vertical slice: it goes through every layer it needs (data, logic, screen, tests) and ends in something a user or tester can see working. Not "the database" or "all the screens". A card with nothing to build, such as a round of interviews, ends in a result the owner can read.
+- fits in one agent session, started fresh. If it does not, split it into thinner slices, not into layers.
+- lists the cards that must be Done before it can start, or "none".
+Delete this comment when filling it in. -->
+
+| Card | Why | What someone can see working | Blocked by | Opportunity |
+| --- | --- | --- | --- | --- |
+| <title> | <one line> | <what a user or tester can do or see when it is Done> | <cards, or "none"> | [<slug>](../opportunities/<slug>.md) |
 
 ## Out of scope
 

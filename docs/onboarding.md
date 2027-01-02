@@ -150,10 +150,13 @@ The first milestone answers the riskiest open question from the brief, as cheapl
 
 **Steps:**
 
-1. Propose the milestone in `docs/milestones/milestone-1.md`, from [`milestone-template.md`](blueprint/milestone-template.md), with an empty journal from [`journal-template.md`](blueprint/journal-template.md) next to it: the question it answers, what "validated" means for it, and three to eight cards, each small enough to finish in a few days.
+1. Propose the milestone in `docs/milestones/milestone-1.md`, from [`milestone-template.md`](blueprint/milestone-template.md), with an empty journal from [`journal-template.md`](blueprint/journal-template.md) next to it: the question it answers, what "validated" means for it, and three to eight cards, cut by these rules:
+   - **A vertical slice:** each card ends in something a user or tester can see working, not in one layer such as "the database". A card with nothing to build, such as a round of interviews, ends in a result the owner can read.
+   - **One agent session:** each card is small enough for one agent to finish in one fresh session.
+   - **Blockers named:** each card lists the cards that must be Done before it can start, or "none".
 2. Each card has what the board's Definition of Ready asks: the problem, the acceptance criteria, and for screens, the `DESIGN.md` sections it uses.
 3. Bring the owner one Decision: this milestone, or a change.
-4. Put the cards on the board in Backlog. Until agents-board has its agent interface (milestone 4), agents cannot write to the board, so the owner creates the cards from `milestone-1.md`; after that, the Product agent does.
+4. Put the cards on the board in Backlog. Until agents-board has its agent interface (milestone 4), agents cannot write to the board, so the owner creates the cards from `milestone-1.md`; after that, the Product agent does. The board has no field for the cards that block a card: put a card with blockers on the board with its Blocked flag set and the reason "Blocked by #12", and unblock it when they are Done.
 5. Copy the phase handoffs written so far (Frame, and any other gate already reached) to card `#1`, oldest first. That card holds every phase handoff until the board has a better place ([`handoffs.md`](blueprint/handoffs.md#where-a-phase-handoff-lives-for-now)).
 
 **Done when:** the owner has approved the milestone, its cards are on the board, and card `#1` has the phase handoffs written so far.

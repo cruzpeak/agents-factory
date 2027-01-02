@@ -16,6 +16,30 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2027-01-02 Rules for cutting cards
+
+- **What changes:** each card in a milestone is a vertical slice that a user or tester can see working, fits in one agent session, and lists the cards that block it. The milestone's card table has two new columns for this. On the board, the Blocked flag's reason names the blocking cards, because the board has no field for them yet.
+- **Why:** the only rule was "small enough to finish in a few days", which allowed cards too big for one session and cards that show nothing until another one is done. The idea comes from the [`to-tickets` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) in mattpocock/skills.
+- **Copy:** `docs/blueprint/milestone-template.md`. Use it from the next milestone; do not recut cards already on the board.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
+## 2027-01-02 The retro builds a check by default
+
+- **What changes:** when a check can catch a mistake reliably, the retro proposes a new check in `scripts/checks/` with a test, not a written rule. `REVIEW.md` and written rules are for judgement calls. The limit of three changes per retro stays.
+- **Why:** a written rule works only when an agent reads and follows it; a check runs every time. The idea comes from the [`retro` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md) in mattpocock/skills.
+- **Copy:** `docs/blueprint/feedback-loop.md` and `docs/blueprint/retro-playbook.md`.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
+## 2027-01-02 Say whether a pull request can be undone
+
+- **What changes:** every pull request says "Undo: two-way / one-way", with a one-line reason, and its "Blast radius", what it could break if it is wrong. A one-way pull request gets a full read from the owner whatever its risk tier. The owner still merges everything.
+- **Why:** the risk tier comes from the files a pull request touches, so it does not show a change that cannot be taken back. The idea comes from the [`pr` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md) in mattpocock/skills.
+- **Copy:** the "Risk" section of `.github/pull_request_template.md`, into the product's own template if it has one. Run `node scripts/sync-agents.mjs <product-dir> --only governance` for the governance kit's README.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2026-12-29 Phase handoffs live on card #1 for now
 
 - **What changes:** a phase handoff is a comment on the project's card `#1`, starting with `Phase handoff: <gate> · <slug>`. Before that card exists it waits in the gate's pull request. The rule ends when agents-board can record a phase handoff on a roadmap item.

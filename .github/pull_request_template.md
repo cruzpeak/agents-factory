@@ -4,6 +4,15 @@
 
 <!-- In plain words: what is different for the person or agent affected, and why. -->
 
+## Risk
+
+<!-- Both lines are required.
+Undo: two-way if reverting this pull request puts everything back; one-way if it does not, such as a migration, a data change, a public API or a published change.
+Blast radius: what could break, and for whom, if this is wrong. Consider more than the files you changed. -->
+
+Undo: <two-way / one-way>, because <reason in one line>
+Blast radius: <what this could break if it is wrong>
+
 ## Verified
 
 <!-- One line per claim: VERIFIED (you observed it: command, result, head SHA) or REPORTED (someone else said it: name the source). -->

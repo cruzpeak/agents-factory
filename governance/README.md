@@ -14,6 +14,8 @@ On every pull request, the "Governance gate" check shows the risk tier and the f
 
 The exact paths are in [`risk-tiers.json`](risk-tiers.json). A rename counts both paths. When GitHub cannot list every changed file, the pull request is High.
 
+A pull request marked `Undo: one-way` in its description gets a full read from the owner whatever its tier, and the owner still merges every pull request, two-way ones included: nothing merges by itself.
+
 **The `Loosens:` line** says which rule, check or limit the change relaxes, in the author's words:
 
 ```text
