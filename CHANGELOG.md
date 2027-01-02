@@ -16,6 +16,14 @@ Changes that concern only the factory itself (its plan, its reviews) are not lis
 - **Pull request:** <link>
 ```
 
+## 2027-01-02 Rules for cutting cards
+
+- **What changes:** each card in a milestone is a vertical slice that a user or tester can see working, fits in one agent session, and lists the cards that block it. The milestone's card table has two new columns for this. On the board, the Blocked flag's reason names the blocking cards, because the board has no field for them yet.
+- **Why:** the only rule was "small enough to finish in a few days", which allowed cards too big for one session and cards that show nothing until another one is done. The idea comes from the [`to-tickets` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md) in mattpocock/skills.
+- **Copy:** `docs/blueprint/milestone-template.md`. Use it from the next milestone; do not recut cards already on the board.
+- **Pick up:** Recommended.
+- **Pull request:** the pull request that added this entry.
+
 ## 2027-01-02 The retro builds a check by default
 
 - **What changes:** when a check can catch a mistake reliably, the retro proposes a new check in `scripts/checks/` with a test, not a written rule. `REVIEW.md` and written rules are for judgement calls. The limit of three changes per retro stays.
